@@ -1,0 +1,10 @@
+{
+  "name": "draft-duel",
+  "private": true,
+  "workspaces": ["backend", "client"],
+  "scripts": {
+    "build": "npm run build --workspace backend",
+    "start": "npm run start --workspace backend",
+    "migrate": "npm run migrate --workspace backend"
+  }
+}

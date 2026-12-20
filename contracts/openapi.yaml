@@ -1,0 +1,243 @@
+openapi: 3.0.3
+info:
+  title: Draft Duel API
+  version: 0.0.1
+  description: >
+    REST + SSE contract for Draft Duel. Chain is the source of truth for money
+    and game state. This API is an index, cache, and worker interface.
+    Live endpoints never return unrevealed hands or picks.
+servers:
+  - url: http://localhost:4000
+    description: Local dev
+
+paths:
+  /health:
+    get:
+      summary: Health check
+      responses:
+        "200":
+          description: OK
+
+  /auth/nonce:
+    get:
+      summary: Get a sign-in nonce for a wallet
+      parameters:
+        - in: query
+          name: wallet
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Nonce payload
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  nonce: { type: string }
+                  message: { type: string }
+                required: [nonce, message]
+
+  /auth/verify:
+    post:
+      summary: Verify wallet signature and return a JWT
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                wallet: { type: string }
+                signature: { type: string }
+                nonce: { type: string }
+              required: [wallet, signature, nonce]
+      responses:
+        "200":
+          description: JWT
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  token: { type: string }
+                  wallet: { type: string }
+                required: [token, wallet]
+
+  /tokens:
+    get:
+      summary: List the active token pool with current prices
+      responses:
+        "200":
+          description: Token list
+
+  /prices:
+    get:
+      summary: Current cached prices for active tokens
+      responses:
+        "200":
+          description: Price map
+
+  /prices/stream:
+    get:
+      summary: SSE stream of price updates
+      responses:
+        "200":
+          description: text/event-stream
+
+  /tables:
+    get:
+      summary: List tables
+      responses:
+        "200":
+          description: Table list
+
+  /tables/{id}:
+    get:
+      summary: Get a table by PDA or id
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Table detail
+
+  /tables/bot:
+    post:
+      summary: Create and fill a bot table (Play vs bots)
+      security:
+        - bearerAuth: []
+      responses:
+        "201":
+          description: Bot table created
+
+  /tables/{id}/stream:
+    get:
+      summary: SSE stream of lobby/table status changes
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: text/event-stream
+
+  /tables/{id}/leaderboard:
+    get:
+      summary: SSE stream of live rank only (no picks before reveal)
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: text/event-stream
+
+  /tables/{id}/result:
+    get:
+      summary: Final result after settle (revealed picks allowed here)
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Result
+
+  /me:
+    get:
+      summary: Current user profile
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Profile
+
+  /me/history:
+    get:
+      summary: Current user duel history
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: History
+
+  /me/quests:
+    get:
+      summary: Current user quests
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Quests
+
+  /me/achievements:
+    get:
+      summary: Current user achievements
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Achievements
+
+  /leagues:
+    get:
+      summary: League tiers
+      responses:
+        "200":
+          description: Leagues
+
+  /dev/progress:
+    get:
+      summary: Dev progress (dev only)
+      responses:
+        "200":
+          description: Progress
+
+  /dev/tasks/{id}:
+    patch:
+      summary: Update a dev task (dev only)
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Updated
+
+  /dev/sessions:
+    get:
+      summary: List dev sessions (dev only)
+      responses:
+        "200":
+          description: Sessions
+    post:
+      summary: Start a dev session (dev only)
+      responses:
+        "201":
+          description: Started
+
+  /dev/sessions/{id}/end:
+    post:
+      summary: End a dev session and return summary (dev only)
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Summary
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

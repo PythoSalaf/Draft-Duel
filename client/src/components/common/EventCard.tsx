@@ -17,7 +17,7 @@ export function EventCard({ onJoin }: { onJoin: () => void }) {
           <div className="num text-[40px] leading-[.95] text-silver-100 drop-shadow">Blood Moon<br />Night</div>
           <div className="mt-2 flex items-center gap-2"><Chip tone="gold">25 USDC entry</Chip><Chip tone="silver">Pot 100</Chip></div>
         </div>
-        <Button className="relative mb-6 mt-3 self-start" onClick={(e) => { e.stopPropagation(); onJoin() }}>Join</Button>
+        <Button className="relative mb-6 mt-3 self-start" onClick={(e: React.MouseEvent) => { e.stopPropagation(); onJoin() }}>Join</Button>
       </div>
     </GlassPanel>
   )

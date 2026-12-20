@@ -1,9 +1,27 @@
+import fs from "node:fs";
 import { PublicKey, SystemProgram } from "@solana/web3.js";
 import * as anchor from "@coral-xyz/anchor";
 import { getProgramId, getBaseProvider, getErProvider } from "./solana.js";
+import { config } from "../config.js";
 
 // Loaded lazily. Dev BE sets this once the IDL is available.
 let program: any = null;
+
+export async function initProgram(): Promise<void> {
+  const idlPath = (process.env.IDL_PATH || "").trim();
+  const pid = getProgramId();
+  if (!idlPath || !pid) return;
+  try {
+    const raw = fs.readFileSync(idlPath, "utf8");
+    const idl = JSON.parse(raw);
+    idl.address = pid.toBase58();
+    const provider = getBaseProvider();
+    program = new anchor.Program(idl, provider);
+    console.log("Anchor program loaded from", idlPath);
+  } catch (err) {
+    console.warn("Failed to load Anchor IDL:", err);
+  }
+}
 
 export function setProgram(p: any): void {
   program = p;
@@ -11,6 +29,16 @@ export function setProgram(p: any): void {
 
 export function getProgram(): any {
   return program;
+}
+
+export async function fetchTableState(tablePda: PublicKey): Promise<any | null> {
+  const prog = getProgram();
+  if (!prog) return null;
+  try {
+    return await prog.account.table.fetch(tablePda);
+  } catch {
+    return null;
+  }
 }
 
 export function requireProgram(): any {

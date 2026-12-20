@@ -25,7 +25,7 @@
       "weight": 2,
       "status": "doing",
       "depends_on": [],
-      "contract": "GET /auth/nonce \u00b7 POST /auth/verify",
+      "contract": "GET /auth/nonce · POST /auth/verify",
       "ref": [],
       "owner": "fe",
       "done_at": null
@@ -243,33 +243,33 @@
       "track": "backend",
       "title": "Express skeleton, config, Postgres pool, migrations, zod, OpenAPI",
       "weight": 2,
-      "status": "todo",
+      "status": "done",
       "depends_on": [],
       "contract": null,
       "ref": [],
       "owner": "be",
-      "done_at": null
+      "done_at": "2026-12-20"
     },
     {
       "id": "BE-02",
       "track": "backend",
       "title": "Wallet-sign auth + JWT",
       "weight": 2,
-      "status": "todo",
+      "status": "done",
       "depends_on": [
         "BE-01"
       ],
-      "contract": "GET /auth/nonce \u00b7 POST /auth/verify",
+      "contract": "GET /auth/nonce · POST /auth/verify",
       "ref": [],
       "owner": "be",
-      "done_at": null
+      "done_at": "2026-12-20"
     },
     {
       "id": "BE-03",
       "track": "backend",
       "title": "Anchor: state, create_table, join_table, claim_payout",
       "weight": 5,
-      "status": "todo",
+      "status": "doing",
       "depends_on": [
         "BE-01"
       ],
@@ -311,7 +311,7 @@
       "track": "backend",
       "title": "priceFetcher + GET /tokens, /prices, SSE stream",
       "weight": 3,
-      "status": "todo",
+      "status": "done",
       "depends_on": [
         "BE-01"
       ],
@@ -321,7 +321,7 @@
       ],
       "ref": [],
       "owner": "be",
-      "done_at": null
+      "done_at": "2026-12-20"
     },
     {
       "id": "BE-07",
@@ -357,7 +357,7 @@
       "track": "backend",
       "title": "indexer + tables_index / seats_index + GET /tables*",
       "weight": 4,
-      "status": "todo",
+      "status": "done",
       "depends_on": [
         "BE-03"
       ],
@@ -367,7 +367,7 @@
       ],
       "ref": [],
       "owner": "be",
-      "done_at": null
+      "done_at": "2026-12-20"
     },
     {
       "id": "BE-10",
@@ -434,14 +434,14 @@
       "track": "backend",
       "title": "Dev progress service + /dev/*",
       "weight": 3,
-      "status": "todo",
+      "status": "done",
       "depends_on": [
         "BE-01"
       ],
       "contract": "/dev/progress",
       "ref": [],
       "owner": "be",
-      "done_at": null
+      "done_at": "2026-12-20"
     },
     {
       "id": "BE-15",
