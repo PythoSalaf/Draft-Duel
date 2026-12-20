@@ -21,7 +21,7 @@ export function CreateTableModal({ open, bots, onClose, onSubmit }: { open: bool
     <AnimatePresence>
       {open && (
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-[60] grid place-items-center overflow-y-auto bg-black/70 p-4 backdrop-blur-sm" onClick={onClose}>
-          <motion.div initial={{ scale: 0.9, y: 30 }} animate={{ scale: 1, y: 0 }} exit={{ scale: 0.95, y: 20, opacity: 0 }} transition={{ type: 'spring', stiffness: 260, damping: 22 }} className="w-full max-w-lg" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-label={bots ? 'Play versus bots' : 'Create table'}>
+          <motion.div initial={{ scale: 0.9, y: 30 }} animate={{ scale: 1, y: 0 }} exit={{ scale: 0.95, y: 20, opacity: 0 }} transition={{ type: 'spring', stiffness: 260, damping: 22 }} className="w-full max-w-lg" onClick={(e: React.MouseEvent) => e.stopPropagation()} role="dialog" aria-modal="true" aria-label={bots ? 'Play versus bots' : 'Create table'}>
             <GlassPanel hero flourish="silver" wave="violet">
               <div className="space-y-6 px-6 py-9 sm:px-9">
                 <button onClick={onClose} aria-label="Close" className="absolute right-5 top-5 text-silver-400 hover:text-white"><CloseGlyph /></button>
