@@ -54,7 +54,7 @@ interface Store extends Profile {
   table: Table | null
   toasts: Toast[]
   tableCount: number
-  connect: () => void
+  setWallet: (wallet: string | null) => void
   disconnect: () => void
   toast: (t: Omit<Toast, 'id'>) => void
   dismissToast: (id: number) => void
@@ -99,7 +99,10 @@ export const useGame = create<Store>()(
       }
       const guard = (fee: number) => {
         const s = get()
-        if (!s.wallet) s.connect()
+        if (!s.wallet) {
+          s.toast({ tone: 'danger', title: 'Wallet not connected', body: 'Connect a Solana wallet to join a table.' })
+          return false
+        }
         if (get().usdc < fee) {
           s.toast({ tone: 'danger', title: 'Not enough Gold', body: `You need ${fee} USDC to join this table.` })
           return false
@@ -125,11 +128,7 @@ export const useGame = create<Store>()(
         ...fresh(),
         table: null, toasts: [], tableCount: 0,
 
-        connect: () => {
-          if (get().wallet) return
-          set({ wallet: makeWallet().slice(0, 44) })
-          get().toast({ tone: 'violet', title: 'Wallet connected', body: 'Devnet · demo wallet', chip: 'Devnet' })
-        },
+        setWallet: (wallet) => set((s) => ({ wallet, table: wallet ? s.table : null })),
         disconnect: () => set({ wallet: null, table: null }),
         toast: (t) => {
           const id = toastSeq++
