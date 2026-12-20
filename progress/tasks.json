@@ -1,54 +1,461 @@
 {
-  "version": 1,
-  "updated_at": "2026-12-20",
-  "tracks": {
-    "frontend": { "color": "violet", "owner": "fe" },
-    "backend": { "color": "silver-gold", "owner": "be" },
-    "integration": { "color": "silver", "owner": "both" }
-  },
+  "deadline": "2026-12-22T10:00:00Z",
   "tasks": [
-    { "id": "FE-01", "track": "frontend", "title": "Theme: tokens, fonts, GlassPanel, Flourish, GlowWave, Watermark, original SVG icon set", "weight": 4, "status": "todo", "depends_on": [], "contract": null, "ref": ["img4", "img5", "img6", "img7"], "owner": "fe", "done_at": null },
-    { "id": "FE-02", "track": "frontend", "title": "Wallet connect, API client, MSW mocks from openapi.yaml", "weight": 2, "status": "todo", "depends_on": [], "contract": "auth", "ref": [], "owner": "fe", "done_at": null },
-    { "id": "FE-03", "track": "frontend", "title": "Home: dashboard bento with Create / Join / Play vs bots", "weight": 3, "status": "todo", "depends_on": ["FE-02"], "contract": null, "ref": ["img3"], "owner": "fe", "done_at": null },
-    { "id": "FE-04", "track": "frontend", "title": "Lobby: SeatRing, entry fee, share link, Start", "weight": 3, "status": "todo", "depends_on": ["FE-02"], "contract": "tables list", "ref": ["img1"], "owner": "fe", "done_at": null },
-    { "id": "FE-05", "track": "frontend", "title": "Draft: HandGrid, TokenCard, PickSlots, LockButton, 30s timer", "weight": 5, "status": "todo", "depends_on": ["FE-02"], "contract": null, "ref": ["img3"], "owner": "fe", "done_at": null },
-    { "id": "FE-06", "track": "frontend", "title": "Deal animation + Verified random badge", "weight": 3, "status": "todo", "depends_on": ["FE-05"], "contract": null, "ref": [], "owner": "fe", "done_at": null },
-    { "id": "FE-07", "track": "frontend", "title": "Live: CountdownCard, Leaderboard, PriceTicker", "weight": 5, "status": "todo", "depends_on": ["FE-02"], "contract": "leaderboard", "ref": ["img1", "img3"], "owner": "fe", "done_at": null },
-    { "id": "FE-08", "track": "frontend", "title": "Reveal board (simultaneous flip)", "weight": 5, "status": "todo", "depends_on": ["FE-07"], "contract": "result", "ref": ["img5"], "owner": "fe", "done_at": null },
-    { "id": "FE-09", "track": "frontend", "title": "Result: PayoutPanel, ClaimButton, gold payout numerals", "weight": 3, "status": "todo", "depends_on": ["FE-08"], "contract": "result", "ref": ["img7"], "owner": "fe", "done_at": null },
-    { "id": "FE-10", "track": "frontend", "title": "BotFillButton and bot table flow", "weight": 2, "status": "todo", "depends_on": ["FE-02"], "contract": "bot table", "ref": [], "owner": "fe", "done_at": null },
-    { "id": "FE-11", "track": "frontend", "title": "Profile: LeagueCard, CurrencyCards", "weight": 3, "status": "todo", "depends_on": ["FE-02"], "contract": "profile", "ref": ["img4", "img5", "img6", "img7"], "owner": "fe", "done_at": null },
-    { "id": "FE-12", "track": "frontend", "title": "Daily quests and achievements strip", "weight": 2, "status": "todo", "depends_on": ["FE-11"], "contract": "quests", "ref": ["img2"], "owner": "fe", "done_at": null },
-    { "id": "FE-13", "track": "frontend", "title": "DevProgress dashboard and SessionSummary", "weight": 3, "status": "todo", "depends_on": [], "contract": "dev progress", "ref": [], "owner": "fe", "done_at": null },
-    { "id": "FE-14", "track": "frontend", "title": "Mobile pass, a11y, reduced motion", "weight": 2, "status": "todo", "depends_on": [], "contract": null, "ref": [], "owner": "fe", "done_at": null },
-    { "id": "FE-15", "track": "frontend", "title": "Deploy to Vercel, demo recording", "weight": 2, "status": "todo", "depends_on": [], "contract": null, "ref": [], "owner": "fe", "done_at": null },
-
-    { "id": "BE-01", "track": "backend", "title": "Express skeleton, config, Postgres pool, migrations, zod, OpenAPI", "weight": 2, "status": "done", "depends_on": [], "contract": null, "ref": [], "owner": "be", "done_at": "2026-12-20" },
-    { "id": "BE-02", "track": "backend", "title": "Wallet-sign auth + JWT", "weight": 2, "status": "done", "depends_on": ["BE-01"], "contract": "auth", "ref": [], "owner": "be", "done_at": "2026-12-20" },
-    { "id": "BE-03", "track": "backend", "title": "Anchor: state, create_table, join_table, claim_payout", "weight": 5, "status": "doing", "depends_on": ["BE-01"], "contract": null, "ref": [], "owner": "be", "done_at": null },
-    { "id": "BE-04", "track": "backend", "title": "Anchor: delegation, VRF deal, submit_draft (first Private ER proof)", "weight": 8, "status": "todo", "depends_on": ["BE-03"], "contract": null, "ref": [], "owner": "be", "done_at": null },
-    { "id": "BE-05", "track": "backend", "title": "Anchor: lock_table, settle, scoring and payout tests", "weight": 5, "status": "todo", "depends_on": ["BE-04"], "contract": null, "ref": [], "owner": "be", "done_at": null },
-    { "id": "BE-06", "track": "backend", "title": "priceFetcher + GET /tokens, /prices, SSE stream", "weight": 3, "status": "done", "done_at": "2026-12-20", "depends_on": ["BE-01"], "contract": "prices stream", "ref": [], "owner": "be" },
-    { "id": "BE-07", "track": "backend", "title": "snapshot + keeper (lock)", "weight": 3, "status": "todo", "depends_on": ["BE-05", "BE-06"], "contract": null, "ref": [], "owner": "be", "done_at": null },
-    { "id": "BE-08", "track": "backend", "title": "crank (settle)", "weight": 3, "status": "todo", "depends_on": ["BE-07"], "contract": null, "ref": [], "owner": "be", "done_at": null },
-    { "id": "BE-09", "track": "backend", "title": "indexer + tables_index / seats_index + GET /tables*", "weight": 4, "status": "done", "done_at": "2026-12-20", "depends_on": ["BE-01"], "contract": "tables list", "ref": [], "owner": "be" },
-    { "id": "BE-10", "track": "backend", "title": "bots worker + POST /tables/bot", "weight": 5, "status": "todo", "depends_on": ["BE-04"], "contract": "bot table", "ref": [], "owner": "be", "done_at": null },
-    { "id": "BE-11", "track": "backend", "title": "Live leaderboard SSE (rank only)", "weight": 3, "status": "todo", "depends_on": ["BE-09"], "contract": "leaderboard", "ref": [], "owner": "be", "done_at": null },
-    { "id": "BE-12", "track": "backend", "title": "Result route (reveal after Settled)", "weight": 2, "status": "todo", "depends_on": ["BE-05"], "contract": "result", "ref": [], "owner": "be", "done_at": null },
-    { "id": "BE-13", "track": "backend", "title": "progression worker, league, quests, achievements, /me*", "weight": 3, "status": "todo", "depends_on": ["BE-09"], "contract": "profile", "ref": [], "owner": "be", "done_at": null },
-    { "id": "BE-14", "track": "backend", "title": "Dev progress service + /dev/*", "weight": 3, "status": "done", "done_at": "2026-12-20", "depends_on": ["BE-01"], "contract": "dev progress", "ref": [], "owner": "be" },
-    { "id": "BE-15", "track": "backend", "title": "Deploy server + Postgres, env, health check", "weight": 2, "status": "todo", "depends_on": ["BE-01"], "contract": null, "ref": [], "owner": "be", "done_at": null },
-
-    { "id": "INT-auth", "track": "integration", "title": "auth: GET /auth/nonce, POST /auth/verify", "weight": 1, "status": "waiting", "depends_on": ["FE-02", "BE-02"], "contract": "auth", "ref": [], "owner": "both", "done_at": null },
-    { "id": "INT-tokens", "track": "integration", "title": "tokens: GET /tokens", "weight": 1, "status": "waiting", "depends_on": ["FE-02", "BE-06"], "contract": "tokens", "ref": [], "owner": "both", "done_at": null },
-    { "id": "INT-prices", "track": "integration", "title": "prices stream: GET /prices, /prices/stream", "weight": 1, "status": "waiting", "depends_on": ["FE-07", "BE-06"], "contract": "prices stream", "ref": [], "owner": "both", "done_at": null },
-    { "id": "INT-tables", "track": "integration", "title": "tables list: GET /tables, GET /tables/:id", "weight": 1, "status": "waiting", "depends_on": ["FE-04", "BE-09"], "contract": "tables list", "ref": [], "owner": "both", "done_at": null },
-    { "id": "INT-tablestream", "track": "integration", "title": "table stream: GET /tables/:id/stream", "weight": 1, "status": "waiting", "depends_on": ["FE-04", "BE-09"], "contract": "table stream", "ref": [], "owner": "both", "done_at": null },
-    { "id": "INT-bot", "track": "integration", "title": "bot table: POST /tables/bot", "weight": 1, "status": "waiting", "depends_on": ["FE-10", "BE-10"], "contract": "bot table", "ref": [], "owner": "both", "done_at": null },
-    { "id": "INT-leaderboard", "track": "integration", "title": "leaderboard: GET /tables/:id/leaderboard (SSE)", "weight": 1, "status": "waiting", "depends_on": ["FE-07", "BE-11"], "contract": "leaderboard", "ref": [], "owner": "both", "done_at": null },
-    { "id": "INT-result", "track": "integration", "title": "result: GET /tables/:id/result", "weight": 1, "status": "waiting", "depends_on": ["FE-09", "BE-12"], "contract": "result", "ref": [], "owner": "both", "done_at": null },
-    { "id": "INT-profile", "track": "integration", "title": "profile: GET /me, GET /me/history", "weight": 1, "status": "waiting", "depends_on": ["FE-11", "BE-13"], "contract": "profile", "ref": [], "owner": "both", "done_at": null },
-    { "id": "INT-quests", "track": "integration", "title": "quests: GET /me/quests, /me/achievements, /leagues", "weight": 1, "status": "waiting", "depends_on": ["FE-12", "BE-13"], "contract": "quests", "ref": [], "owner": "both", "done_at": null },
-    { "id": "INT-dev", "track": "integration", "title": "dev progress: /dev/*", "weight": 1, "status": "waiting", "depends_on": ["FE-13", "BE-14"], "contract": "dev progress", "ref": [], "owner": "both", "done_at": null }
+    {
+      "id": "FE-01",
+      "track": "frontend",
+      "title": "Theme: tokens, fonts, GlassPanel, Flourish, GlowWave, Watermark, original SVG icon set (gem, shield, coin, coin stack)",
+      "weight": 4,
+      "status": "done",
+      "depends_on": [],
+      "contract": null,
+      "ref": [
+        "img4",
+        "img5",
+        "img6",
+        "img7"
+      ],
+      "owner": "fe",
+      "done_at": null
+    },
+    {
+      "id": "FE-02",
+      "track": "frontend",
+      "title": "Wallet connect, API client, mocks from openapi.yaml",
+      "weight": 2,
+      "status": "doing",
+      "depends_on": [],
+      "contract": "GET /auth/nonce · POST /auth/verify",
+      "ref": [],
+      "owner": "fe",
+      "done_at": null
+    },
+    {
+      "id": "FE-03",
+      "track": "frontend",
+      "title": "Home: dashboard bento with Create / Join / Play vs bots",
+      "weight": 3,
+      "status": "done",
+      "depends_on": [
+        "FE-01",
+        "FE-02"
+      ],
+      "contract": "GET /tables",
+      "ref": [
+        "img3"
+      ],
+      "owner": "fe",
+      "done_at": null
+    },
+    {
+      "id": "FE-04",
+      "track": "frontend",
+      "title": "Lobby: SeatRing, entry fee, share link, Start",
+      "weight": 3,
+      "status": "done",
+      "depends_on": [
+        "FE-01",
+        "FE-02"
+      ],
+      "contract": "GET /tables/:id/stream",
+      "ref": [
+        "img1"
+      ],
+      "owner": "fe",
+      "done_at": null
+    },
+    {
+      "id": "FE-05",
+      "track": "frontend",
+      "title": "Draft: HandGrid, TokenCard, PickSlots, LockButton, 30s timer",
+      "weight": 5,
+      "status": "done",
+      "depends_on": [
+        "FE-01"
+      ],
+      "contract": "GET /tokens",
+      "ref": [
+        "img3"
+      ],
+      "owner": "fe",
+      "done_at": null
+    },
+    {
+      "id": "FE-06",
+      "track": "frontend",
+      "title": "Deal animation + Verified random badge",
+      "weight": 3,
+      "status": "done",
+      "depends_on": [
+        "FE-05"
+      ],
+      "contract": null,
+      "ref": [],
+      "owner": "fe",
+      "done_at": null
+    },
+    {
+      "id": "FE-07",
+      "track": "frontend",
+      "title": "Live: CountdownCard, Leaderboard, PriceTicker",
+      "weight": 5,
+      "status": "done",
+      "depends_on": [
+        "FE-05"
+      ],
+      "contract": [
+        "GET /prices/stream",
+        "GET /tables/:id/leaderboard"
+      ],
+      "ref": [
+        "img1",
+        "img3"
+      ],
+      "owner": "fe",
+      "done_at": null
+    },
+    {
+      "id": "FE-08",
+      "track": "frontend",
+      "title": "Reveal board (simultaneous flip)",
+      "weight": 5,
+      "status": "done",
+      "depends_on": [
+        "FE-07"
+      ],
+      "contract": "GET /tables/:id/result",
+      "ref": [
+        "img5"
+      ],
+      "owner": "fe",
+      "done_at": null
+    },
+    {
+      "id": "FE-09",
+      "track": "frontend",
+      "title": "Result: PayoutPanel, ClaimButton, gold payout numerals",
+      "weight": 3,
+      "status": "done",
+      "depends_on": [
+        "FE-08"
+      ],
+      "contract": "GET /tables/:id/result",
+      "ref": [
+        "img7"
+      ],
+      "owner": "fe",
+      "done_at": null
+    },
+    {
+      "id": "FE-10",
+      "track": "frontend",
+      "title": "BotFillButton and bot table flow",
+      "weight": 2,
+      "status": "done",
+      "depends_on": [
+        "FE-03"
+      ],
+      "contract": "POST /tables/bot",
+      "ref": [],
+      "owner": "fe",
+      "done_at": null
+    },
+    {
+      "id": "FE-11",
+      "track": "frontend",
+      "title": "Profile: LeagueCard, CurrencyCards",
+      "weight": 3,
+      "status": "done",
+      "depends_on": [
+        "FE-01"
+      ],
+      "contract": "GET /me",
+      "ref": [
+        "img4",
+        "img5",
+        "img6",
+        "img7"
+      ],
+      "owner": "fe",
+      "done_at": null
+    },
+    {
+      "id": "FE-12",
+      "track": "frontend",
+      "title": "Daily quests and achievements strip",
+      "weight": 2,
+      "status": "done",
+      "depends_on": [
+        "FE-11"
+      ],
+      "contract": "GET /me/quests",
+      "ref": [
+        "img2"
+      ],
+      "owner": "fe",
+      "done_at": null
+    },
+    {
+      "id": "FE-13",
+      "track": "frontend",
+      "title": "DevProgress dashboard and SessionSummary",
+      "weight": 3,
+      "status": "done",
+      "depends_on": [
+        "FE-01"
+      ],
+      "contract": "/dev/progress",
+      "ref": [],
+      "owner": "fe",
+      "done_at": null
+    },
+    {
+      "id": "FE-14",
+      "track": "frontend",
+      "title": "Mobile pass, a11y, reduced motion",
+      "weight": 2,
+      "status": "doing",
+      "depends_on": [
+        "FE-09",
+        "FE-11"
+      ],
+      "contract": null,
+      "ref": [],
+      "owner": "fe",
+      "done_at": null
+    },
+    {
+      "id": "FE-15",
+      "track": "frontend",
+      "title": "Deploy to Vercel, demo recording",
+      "weight": 2,
+      "status": "todo",
+      "depends_on": [
+        "FE-14"
+      ],
+      "contract": null,
+      "ref": [],
+      "owner": "fe",
+      "done_at": null
+    },
+    {
+      "id": "BE-01",
+      "track": "backend",
+      "title": "Express skeleton, config, Postgres pool, migrations, zod, OpenAPI",
+      "weight": 2,
+      "status": "done",
+      "depends_on": [],
+      "contract": null,
+      "ref": [],
+      "owner": "be",
+      "done_at": "2026-12-20"
+    },
+    {
+      "id": "BE-02",
+      "track": "backend",
+      "title": "Wallet-sign auth + JWT",
+      "weight": 2,
+      "status": "done",
+      "depends_on": [
+        "BE-01"
+      ],
+      "contract": "GET /auth/nonce · POST /auth/verify",
+      "ref": [],
+      "owner": "be",
+      "done_at": "2026-12-20"
+    },
+    {
+      "id": "BE-03",
+      "track": "backend",
+      "title": "Anchor: state, create_table, join_table, claim_payout",
+      "weight": 5,
+      "status": "doing",
+      "depends_on": [
+        "BE-01"
+      ],
+      "contract": null,
+      "ref": [],
+      "owner": "be",
+      "done_at": null
+    },
+    {
+      "id": "BE-04",
+      "track": "backend",
+      "title": "Anchor: delegation, VRF deal, submit_draft (first Private ER proof, do this early)",
+      "weight": 8,
+      "status": "todo",
+      "depends_on": [
+        "BE-03"
+      ],
+      "contract": null,
+      "ref": [],
+      "owner": "be",
+      "done_at": null
+    },
+    {
+      "id": "BE-05",
+      "track": "backend",
+      "title": "Anchor: lock_table, settle, scoring and payout tests",
+      "weight": 5,
+      "status": "todo",
+      "depends_on": [
+        "BE-04"
+      ],
+      "contract": null,
+      "ref": [],
+      "owner": "be",
+      "done_at": null
+    },
+    {
+      "id": "BE-06",
+      "track": "backend",
+      "title": "priceFetcher + GET /tokens, /prices, SSE stream",
+      "weight": 3,
+      "status": "done",
+      "depends_on": [
+        "BE-01"
+      ],
+      "contract": [
+        "GET /tokens",
+        "GET /prices/stream"
+      ],
+      "ref": [],
+      "owner": "be",
+      "done_at": "2026-12-20"
+    },
+    {
+      "id": "BE-07",
+      "track": "backend",
+      "title": "snapshot + keeper (lock)",
+      "weight": 3,
+      "status": "todo",
+      "depends_on": [
+        "BE-05",
+        "BE-06"
+      ],
+      "contract": null,
+      "ref": [],
+      "owner": "be",
+      "done_at": null
+    },
+    {
+      "id": "BE-08",
+      "track": "backend",
+      "title": "crank (settle)",
+      "weight": 3,
+      "status": "todo",
+      "depends_on": [
+        "BE-07"
+      ],
+      "contract": null,
+      "ref": [],
+      "owner": "be",
+      "done_at": null
+    },
+    {
+      "id": "BE-09",
+      "track": "backend",
+      "title": "indexer + tables_index / seats_index + GET /tables*",
+      "weight": 4,
+      "status": "done",
+      "depends_on": [
+        "BE-03"
+      ],
+      "contract": [
+        "GET /tables",
+        "GET /tables/:id/stream"
+      ],
+      "ref": [],
+      "owner": "be",
+      "done_at": "2026-12-20"
+    },
+    {
+      "id": "BE-10",
+      "track": "backend",
+      "title": "bots worker + POST /tables/bot",
+      "weight": 5,
+      "status": "todo",
+      "depends_on": [
+        "BE-04",
+        "BE-09"
+      ],
+      "contract": "POST /tables/bot",
+      "ref": [],
+      "owner": "be",
+      "done_at": null
+    },
+    {
+      "id": "BE-11",
+      "track": "backend",
+      "title": "Live leaderboard SSE (rank only)",
+      "weight": 3,
+      "status": "todo",
+      "depends_on": [
+        "BE-09"
+      ],
+      "contract": "GET /tables/:id/leaderboard",
+      "ref": [],
+      "owner": "be",
+      "done_at": null
+    },
+    {
+      "id": "BE-12",
+      "track": "backend",
+      "title": "Result route (reveal after Settled)",
+      "weight": 2,
+      "status": "todo",
+      "depends_on": [
+        "BE-05"
+      ],
+      "contract": "GET /tables/:id/result",
+      "ref": [],
+      "owner": "be",
+      "done_at": null
+    },
+    {
+      "id": "BE-13",
+      "track": "backend",
+      "title": "progression worker, league, quests, achievements, /me*",
+      "weight": 3,
+      "status": "todo",
+      "depends_on": [
+        "BE-09"
+      ],
+      "contract": [
+        "GET /me",
+        "GET /me/quests"
+      ],
+      "ref": [],
+      "owner": "be",
+      "done_at": null
+    },
+    {
+      "id": "BE-14",
+      "track": "backend",
+      "title": "Dev progress service + /dev/*",
+      "weight": 3,
+      "status": "done",
+      "depends_on": [
+        "BE-01"
+      ],
+      "contract": "/dev/progress",
+      "ref": [],
+      "owner": "be",
+      "done_at": "2026-12-20"
+    },
+    {
+      "id": "BE-15",
+      "track": "backend",
+      "title": "Deploy server + Postgres, env, health check",
+      "weight": 2,
+      "status": "todo",
+      "depends_on": [
+        "BE-14"
+      ],
+      "contract": null,
+      "ref": [],
+      "owner": "be",
+      "done_at": null
+    }
   ]
 }

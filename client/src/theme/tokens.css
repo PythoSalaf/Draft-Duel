@@ -1,0 +1,17 @@
+/* Design tokens. Tailwind reads the same values from tailwind.config.ts. */
+:root {
+  --void: #070a14;
+  --night: #120b2b;
+  --panel-top: #2b1766;
+  --panel-bottom: #170c3a;
+  --violet-500: #7c3aed;
+  --violet-400: #a78bfa;
+  --violet-300: #c4b5fd;
+  --silver-100: #e9e6f5;
+  --silver-400: #a9a5c2;
+  --gold-400: #e8b84a;
+  --gold-900: #1a0f06;
+  --success: #3ddc97;
+  --blood: #b3122e;
+  --danger: #ff5c7a;
+}
