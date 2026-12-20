@@ -1,4 +1,5 @@
 import { create } from 'zustand'
+import { api } from '../lib/api'
 import { persist } from 'zustand/middleware'
 import {
   BOT_NAMES, OPEN_LISTINGS, PAYOUT, TOKENS, makeProof, makeWallet, perPickBps, scoreBps, secrets, shuffle, stepPrices,
@@ -144,6 +145,11 @@ export const useGame = create<Store>()(
           if (bots) t = { ...t, botFill: true, nextBotAt: Date.now() + 700 }
           pay(entryFee)
           set({ table: t })
+          // Fire-and-forget call to backend (stubbed contract) so the flow is exercised end-to-end.
+          try {
+            if (bots) api.createBotTable(entryFee, maxPlayers).catch((e) => console.warn('backend bot table failed', e))
+            else api.createTable(entryFee, maxPlayers).catch((e) => console.warn('backend create table failed', e))
+          } catch (e) { console.warn('backend call failed', e) }
           return t.id
         },
         joinListing: (listingId) => {

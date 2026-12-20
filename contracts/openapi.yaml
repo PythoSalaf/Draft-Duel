@@ -7,7 +7,7 @@ info:
     and game state. This API is an index, cache, and worker interface.
     Live endpoints never return unrevealed hands or picks.
 servers:
-  - url: http://localhost:4000
+  - url: http://localhost:5000
     description: Local dev
 
 paths:

@@ -20,3 +20,19 @@ export function requireAuth(req: AuthedRequest, res: Response, next: NextFunctio
     return res.status(401).json({ error: "invalid_token" });
   }
 }
+
+// Optional auth: never rejects; falls back to a dev wallet so stub flows proceed.
+export function optionalAuth(req: AuthedRequest, _res: Response, next: NextFunction) {
+  const header = req.headers.authorization;
+  if (header && header.startsWith("Bearer ")) {
+    try {
+      const payload = jwt.verify(header.slice(7), config.jwtSecret) as { wallet: string };
+      req.user = { wallet: payload.wallet };
+      return next();
+    } catch {
+      // fall through to dev wallet
+    }
+  }
+  req.user = { wallet: "dev-wallet" };
+  next();
+}

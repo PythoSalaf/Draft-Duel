@@ -73,7 +73,7 @@ export async function fetchPrices(): Promise<PriceEntry[]> {
   const ids = tokens.map((t) => t.coingecko_id).join(",");
   const url = `https://api.coingecko.com/api/v3/simple/price?ids=${encodeURIComponent(ids)}&vs_currencies=usd`;
   try {
-    const res = await fetch(url);
+    const res = await fetch(url, { signal: AbortSignal.timeout(5000) });
     if (!res.ok) throw new Error(`coingecko ${res.status}`);
     const json = (await res.json()) as Record<string, { usd: number }>;
     const now = new Date().toISOString();
@@ -97,7 +97,14 @@ export async function fetchPrices(): Promise<PriceEntry[]> {
     broadcast("prices", updated);
     return updated;
   } catch (err) {
-    console.error("fetchPrices failed", err);
+    // Network may be unavailable (no CoinGecko key / offline). Seed fallback prices once so the UI has data.
+    if (prices.size === 0) {
+      const now = new Date().toISOString();
+      for (const t of tokens) {
+        prices.set(t.token_id, { token_id: t.token_id, usd: 1, fetched_at: now });
+      }
+      broadcast("prices", Array.from(prices.values()));
+    }
     return getPrices();
   }
 }

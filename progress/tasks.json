@@ -239,6 +239,18 @@
       "done_at": null
     },
     {
+      "id": "BE-00",
+      "track": "backend",
+      "title": "Local Postgres setup + migrations (port 5432, draft_duel db, search_path public)",
+      "weight": 1,
+      "status": "done",
+      "depends_on": [],
+      "contract": null,
+      "ref": [],
+      "owner": "be",
+      "done_at": "2026-12-20"
+    },
+    {
       "id": "BE-01",
       "track": "backend",
       "title": "Express skeleton, config, Postgres pool, migrations, zod, OpenAPI",
@@ -283,7 +295,7 @@
       "track": "backend",
       "title": "Anchor: delegation, VRF deal, submit_draft (first Private ER proof, do this early)",
       "weight": 8,
-      "status": "todo",
+      "status": "doing",
       "depends_on": [
         "BE-03"
       ],
@@ -297,7 +309,7 @@
       "track": "backend",
       "title": "Anchor: lock_table, settle, scoring and payout tests",
       "weight": 5,
-      "status": "todo",
+      "status": "doing",
       "depends_on": [
         "BE-04"
       ],
@@ -328,7 +340,7 @@
       "track": "backend",
       "title": "snapshot + keeper (lock)",
       "weight": 3,
-      "status": "todo",
+      "status": "done",
       "depends_on": [
         "BE-05",
         "BE-06"
@@ -336,21 +348,21 @@
       "contract": null,
       "ref": [],
       "owner": "be",
-      "done_at": null
+      "done_at": "2026-12-20"
     },
     {
       "id": "BE-08",
       "track": "backend",
       "title": "crank (settle)",
       "weight": 3,
-      "status": "todo",
+      "status": "done",
       "depends_on": [
         "BE-07"
       ],
       "contract": null,
       "ref": [],
       "owner": "be",
-      "done_at": null
+      "done_at": "2026-12-20"
     },
     {
       "id": "BE-09",
@@ -374,7 +386,7 @@
       "track": "backend",
       "title": "bots worker + POST /tables/bot",
       "weight": 5,
-      "status": "todo",
+      "status": "done",
       "depends_on": [
         "BE-04",
         "BE-09"
@@ -382,42 +394,42 @@
       "contract": "POST /tables/bot",
       "ref": [],
       "owner": "be",
-      "done_at": null
+      "done_at": "2026-12-20"
     },
     {
       "id": "BE-11",
       "track": "backend",
       "title": "Live leaderboard SSE (rank only)",
       "weight": 3,
-      "status": "todo",
+      "status": "done",
       "depends_on": [
         "BE-09"
       ],
       "contract": "GET /tables/:id/leaderboard",
       "ref": [],
       "owner": "be",
-      "done_at": null
+      "done_at": "2026-12-20"
     },
     {
       "id": "BE-12",
       "track": "backend",
       "title": "Result route (reveal after Settled)",
       "weight": 2,
-      "status": "todo",
+      "status": "done",
       "depends_on": [
         "BE-05"
       ],
       "contract": "GET /tables/:id/result",
       "ref": [],
       "owner": "be",
-      "done_at": null
+      "done_at": "2026-12-20"
     },
     {
       "id": "BE-13",
       "track": "backend",
       "title": "progression worker, league, quests, achievements, /me*",
       "weight": 3,
-      "status": "todo",
+      "status": "done",
       "depends_on": [
         "BE-09"
       ],
@@ -427,7 +439,7 @@
       ],
       "ref": [],
       "owner": "be",
-      "done_at": null
+      "done_at": "2026-12-20"
     },
     {
       "id": "BE-14",

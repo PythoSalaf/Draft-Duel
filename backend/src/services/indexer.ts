@@ -28,11 +28,30 @@ export interface SeatIndex {
 
 type SseClient = (event: string, data: unknown) => void;
 const tableClients = new Map<string, Set<SseClient>>();
+const leaderboardClients = new Map<string, Set<SseClient>>();
 
 export function addTableClient(tableId: string, cb: SseClient) {
   if (!tableClients.has(tableId)) tableClients.set(tableId, new Set());
   tableClients.get(tableId)!.add(cb);
   return () => tableClients.get(tableId)?.delete(cb);
+}
+
+export function addLeaderboardClient(tableId: string, cb: SseClient) {
+  if (!leaderboardClients.has(tableId)) leaderboardClients.set(tableId, new Set());
+  leaderboardClients.get(tableId)!.add(cb);
+  return () => leaderboardClients.get(tableId)?.delete(cb);
+}
+
+function broadcastLeaderboard(tableId: string, data: unknown) {
+  const set = leaderboardClients.get(tableId);
+  if (!set) return;
+  for (const c of set) {
+    try {
+      c("leaderboard", data);
+    } catch {
+      // ignore
+    }
+  }
 }
 
 function broadcastTable(tableId: string, event: string, data: unknown) {
@@ -90,6 +109,10 @@ export async function upsertTable(table: TableIndex, seats: SeatIndex[] = []) {
       );
     }
     broadcastTable(table.table_pda, "table", { table, seats });
+    const ranked = [...seats]
+      .sort((a, b) => (a.rank ?? 999) - (b.rank ?? 999))
+      .map((s) => ({ player: s.player, is_bot: s.is_bot, locked: s.locked, rank: s.rank, score_bps: s.score_bps }));
+    broadcastLeaderboard(table.table_pda, { table_pda: table.table_pda, leaderboard: ranked });
   } catch (err) {
     console.error("upsertTable failed", err);
   }
@@ -97,4 +120,12 @@ export async function upsertTable(table: TableIndex, seats: SeatIndex[] = []) {
 
 export function notifyTable(tableId: string, event: string, data: unknown) {
   broadcastTable(tableId, event, data);
+}
+
+export async function getLeaderboard(id: string): Promise<{ table: TableIndex | null; leaderboard: { player: string; is_bot: boolean; locked: boolean; rank: number | null; score_bps: string | null }[] }> {
+  const { table, seats } = await getTable(id);
+  const leaderboard = [...seats]
+    .sort((a, b) => (a.rank ?? 999) - (b.rank ?? 999))
+    .map((s) => ({ player: s.player, is_bot: s.is_bot, locked: s.locked, rank: s.rank, score_bps: s.score_bps }));
+  return { table, leaderboard };
 }

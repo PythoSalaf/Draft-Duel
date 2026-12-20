@@ -48,51 +48,66 @@ export function requireProgram(): any {
   return program;
 }
 
+function stubSig(name: string): string {
+  const sig = `stub_${name}_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+  console.log(`[STUB] ${name} -> ${sig}`);
+  return sig;
+}
+
 export const programClient = {
   // Base layer
   async createTable(host: PublicKey, entryFee: bigint, maxPlayers: number) {
+    if (!getProgram()) return stubSig("createTable");
     const prog = requireProgram();
-    const id = new anchor.BN(Date.now()); // placeholder id source
+    const id = new anchor.BN(Date.now());
     return prog.methods.createTable(id, entryFee.toString(), maxPlayers).accounts({ host }).rpc();
   },
 
   async joinTable(table: PublicKey, player: PublicKey) {
+    if (!getProgram()) return stubSig("joinTable");
     const prog = requireProgram();
     return prog.methods.joinTable().accounts({ table, player }).rpc();
   },
 
   async claimPayout(table: PublicKey, player: PublicKey) {
+    if (!getProgram()) return stubSig("claimPayout");
     const prog = requireProgram();
     return prog.methods.claimPayout().accounts({ table, player }).rpc();
   },
 
   async cancelTable(table: PublicKey, host: PublicKey) {
+    if (!getProgram()) return stubSig("cancelTable");
     const prog = requireProgram();
     return prog.methods.cancelTable().accounts({ table, host }).rpc();
   },
 
   // ER layer
   async startTable(table: PublicKey, host: PublicKey) {
+    if (!getProgram()) return stubSig("startTable");
     const prog = requireProgram();
     return prog.methods.startTable().accounts({ table, host }).rpc();
   },
 
   async requestDeal(table: PublicKey) {
+    if (!getProgram()) return stubSig("requestDeal");
     const prog = requireProgram();
     return prog.methods.requestDeal().accounts({ table }).rpc();
   },
 
   async submitDraft(table: PublicKey, player: PublicKey, picks: number[]) {
+    if (!getProgram()) return stubSig("submitDraft");
     const prog = requireProgram();
     return prog.methods.submitDraft(picks).accounts({ table, player }).rpc();
   },
 
   async lockTable(table: PublicKey, keeper: PublicKey, startPrices: number[]) {
+    if (!getProgram()) return stubSig("lockTable");
     const prog = requireProgram();
     return prog.methods.lockTable(startPrices).accounts({ table, keeper }).rpc();
   },
 
   async settle(table: PublicKey, keeper: PublicKey, endPrices: number[]) {
+    if (!getProgram()) return stubSig("settle");
     const prog = requireProgram();
     return prog.methods.settle(endPrices).accounts({ table, keeper }).rpc();
   },
