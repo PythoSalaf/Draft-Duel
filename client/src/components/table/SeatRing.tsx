@@ -30,11 +30,11 @@ export function SeatRing({ table, me }: { table: Table; me: string | null }) {
       {pos.map((p, i) => {
         const seat = table.seats[i]
         return (
-          <div key={i} className="absolute -translate-x-1/2 -translate-y-1/2" style={{ left: `${50 + p.x * 38}%`, top: `${50 + p.y * 38}%` }}>
+          <div key={i} className="absolute -translate-x-1/2 -translate-y-1/2" style={{ left: `${50 + p.x * 34}%`, top: `${50 + p.y * 34}%` }}>
             <AnimatePresence mode="wait">
               {seat ? (
                 <motion.div key={seat.player} initial={{ scale: 0.3, opacity: 0, rotate: -20 }} animate={{ scale: 1, opacity: 1, rotate: 0 }}
-                  transition={{ type: 'spring', stiffness: 260, damping: 16 }} className="flex w-24 flex-col items-center text-center sm:w-28">
+                  transition={{ type: 'spring', stiffness: 260, damping: 16 }} className="flex w-20 flex-col items-center text-center sm:w-28">
                   <div className={cn('relative rounded-full p-1.5', seat.player === me && 'shadow-glow ring-1 ring-violet-300/70')}>
                     <RankShield size={64} />
                     <span className="absolute inset-0 grid place-items-center pt-1 font-display text-[22px] font-bold text-white drop-shadow">{seat.handle[0]}</span>
@@ -44,7 +44,7 @@ export function SeatRing({ table, me }: { table: Table; me: string | null }) {
                   <div className="text-[11px] uppercase tracking-wider text-silver-400">{seat.isBot ? 'Bot' : seat.player === me ? 'Host' : 'Player'}</div>
                 </motion.div>
               ) : (
-                <motion.div key="empty" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, scale: 0.6 }} className="flex w-24 flex-col items-center sm:w-28">
+                <motion.div key="empty" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, scale: 0.6 }} className="flex w-20 flex-col items-center sm:w-28">
                   <div className="grid h-[76px] w-[76px] place-items-center rounded-full border border-dashed border-violet-300/40 bg-white/[.03]">
                     <span className="h-2 w-2 animate-pulse rounded-full bg-violet-400/70" />
                   </div>

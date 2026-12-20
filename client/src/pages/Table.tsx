@@ -20,6 +20,10 @@ import { RevealBoard } from '../components/reveal/RevealBoard'
 import { PayoutPanel } from '../components/result/PayoutPanel'
 import { ClaimButton } from '../components/result/ClaimButton'
 import { LockGlyph } from '../components/ui/icons/Glyphs'
+import { useTableLive } from '../hooks/useTableLive'
+import { api } from '../lib/api'
+import { shortAddr } from '../lib/format'
+import type { BoardRow } from '../store/gameStore'
 
 const wrap = { initial: { opacity: 0, y: 16 }, animate: { opacity: 1, y: 0 }, exit: { opacity: 0, y: -16 }, transition: { duration: 0.4 } }
 
@@ -31,13 +35,31 @@ export default function TablePage() {
   const [showResult, setShowResult] = useState(false)
   const draftLeft = useCountdown(t?.draftDeadline ?? 0)
   const roundLeft = useCountdown(t?.roundEnd ?? 0)
+  useTableLive(id)
+  const setServerTable = g.setServerTable
   const [vrf, setVrf] = useState(false)
+  // INT-result: pull the backend result when the table settles.
+  useEffect(() => {
+    if (!t || t.status !== 'Settled') return
+    api.result(t.id).then((res) => { if (res?.table) setServerTable({ table: res.table, seats: res.seats ?? [] }) }).catch(() => {})
+  }, [t?.status, t?.id, setServerTable])
   useEffect(() => { if (t?.status === 'Dealing') { const x = setTimeout(() => setVrf(true), 900 + 5 * 620); return () => clearTimeout(x) } setVrf(false) }, [t?.status])
   useEffect(() => { if (t && t.id === id && t.status === 'Open') nav(`/lobby/${t.id}`, { replace: true }) }, [t, id, nav])
   if (!t || t.id !== id) return <Navigate to="/" replace />
 
   const mySeat = t.seats.find((s) => s.player === g.wallet)
   const mine = t.reveal?.find((r) => r.player === g.wallet)
+  // Use backend leaderboard rows when the server has ranked the seats.
+  const serverBoard = g.serverLeaderboard
+  const backendRows: BoardRow[] | null = serverBoard && serverBoard.some((r) => r.rank != null)
+    ? serverBoard.filter((r) => r.rank != null).sort((a, b) => Number(a.rank) - Number(b.rank)).map((r) => ({
+        player: r.player,
+        handle: t.seats.find((s) => s.player === r.player)?.handle ?? (r.is_bot ? 'Bot' : shortAddr(r.player)),
+        isBot: !!r.is_bot,
+        rank: Number(r.rank),
+        scoreBps: Math.round(Number(r.score_bps ?? 0)),
+      }))
+    : null
   const word = t.status === 'Settled' ? (showResult ? (mine?.rank === 1 ? 'Victory' : 'Result') : 'Reveal') : t.status === 'Live' ? 'Live' : 'Draft'
   const hand = t.status === 'Dealing' || t.status === 'Drafting'
 
@@ -101,7 +123,7 @@ export default function TablePage() {
             </div>
             <GlassPanel hero flourish="silver" className="p-5 sm:p-6">
               <div className="mb-4 num text-[28px] leading-none">Leaderboard</div>
-              <Leaderboard rows={t.board} me={g.wallet} />
+              <Leaderboard rows={backendRows ?? t.board} me={g.wallet} />
               <p className="mt-4 text-[12px] text-silver-400">Opponent baskets stay hidden until the reveal.</p>
             </GlassPanel>
           </motion.div>

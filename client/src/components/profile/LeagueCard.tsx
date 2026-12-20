@@ -3,10 +3,10 @@ import { GlassPanel } from '../ui/GlassPanel'
 import { ShieldIcon } from '../ui/icons/ShieldIcon'
 import { TierBar } from '../ui/TierBar'
 import { Laurels } from '../ui/Laurels'
-import { leagueOf } from '../../lib/league'
+import { leagueFromTiers, leagueOf, type LeagueTier } from '../../lib/league'
 
-export function LeagueCard({ points, delay = 0 }: { points: number; delay?: number }) {
-  const l = leagueOf(points)
+export function LeagueCard({ points, leagues, delay = 0 }: { points: number; leagues?: LeagueTier[] | null; delay?: number }) {
+  const l = leagues && leagues.length ? leagueFromTiers(leagues, points) : leagueOf(points)
   return (
     <GlassPanel hero flourish="silver" wave="violet" delay={delay}>
       <div className="px-5 py-7 sm:px-9 sm:py-9">

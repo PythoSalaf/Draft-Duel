@@ -8,13 +8,15 @@ import { BasketCard } from './BasketCard'
 import { PrivacyBadge } from '../draft/PrivacyBadge'
 
 export function RevealBoard({ table, me, onDone }: { table: Table; me: string | null; onDone: () => void }) {
-  const [flipped, setFlipped] = useState(false)
-  const [ready, setReady] = useState(false)
+  const reduce = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+  const [flipped, setFlipped] = useState(reduce)
+  const [ready, setReady] = useState(reduce)
   useEffect(() => {
+    if (reduce) { setFlipped(true); setReady(true); return }
     const a = setTimeout(() => setFlipped(true), 1700)
     const b = setTimeout(() => setReady(true), 3300)
     return () => { clearTimeout(a); clearTimeout(b) }
-  }, [])
+  }, [reduce])
   const rows = table.reveal ?? []
   return (
     <GlassPanel hero flourish="silver" wave="violet" className="px-5 py-9 sm:px-9">

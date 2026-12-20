@@ -23,7 +23,7 @@ export function HeroPlay({ onCreate, onBots, onJoin }: { onCreate: () => void; o
             <div className="relative flex-1">
               <LinkGlyph width={18} height={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-silver-400" />
               <input id="code" value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} maxLength={8} placeholder="Table code (try BLOOD7)"
-                className="num h-11 w-full rounded-xl border border-white/15 bg-black/30 pl-10 pr-3 text-[16px] uppercase tracking-widest text-silver-100 placeholder:normal-case placeholder:tracking-normal placeholder:text-silver-400/60 focus:border-violet-300/70 focus:outline-none" />
+                className="num h-11 w-full rounded-xl border border-white/15 bg-black/30 pl-10 pr-3 text-[16px] uppercase tracking-widest text-silver-100 placeholder:normal-case placeholder:tracking-normal placeholder:text-silver-400/60 focus:border-violet-300/70" />
             </div>
             <Button type="submit" variant="ghost">Join</Button>
           </form>

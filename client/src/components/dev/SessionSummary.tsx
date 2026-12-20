@@ -15,7 +15,7 @@ const H = ({ children }: { children: React.ReactNode }) => <div className="label
 export function SessionSummary({ s, onClose }: { s: Summary; onClose: () => void }) {
   const d = Math.floor(s.msToDeadline / 864e5), h = Math.floor((s.msToDeadline % 864e5) / 36e5), m = Math.floor((s.msToDeadline % 36e5) / 6e4)
   return (
-    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="fixed inset-0 z-[70] grid place-items-start overflow-y-auto bg-black/70 p-4 pt-16 backdrop-blur-sm sm:place-items-center">
+    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} role="dialog" aria-modal="true" aria-label="Session report" className="fixed inset-0 z-[70] grid place-items-start overflow-y-auto bg-black/70 p-4 pt-16 backdrop-blur-sm sm:place-items-center">
       <GlassPanel hero flourish="silver" wave="violet" className="w-full max-w-3xl">
         <div className="space-y-6 px-6 py-9 sm:px-10">
           <div className="text-center">

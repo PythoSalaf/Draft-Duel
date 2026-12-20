@@ -42,14 +42,14 @@ export function PayoutPanel({ table, me }: { table: Table; me: string | null }) 
         <ol className="space-y-2">
           {rows.map((r, i) => (
             <motion.li key={r.player} initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.15 * i + 0.3 }}
-              className={cn('flex items-center gap-3 rounded-2xl border px-3 py-2.5', r.rank === 1 ? 'border-gold-400/50 bg-gold-400/10' : r.player === me ? 'border-violet-300/60 bg-violet-500/15' : 'border-white/10 bg-white/[.04]')}>
-              <RankShield rank={r.rank} size={44} />
+              className={cn('flex items-center gap-2 rounded-2xl border px-2.5 py-2.5 sm:gap-3 sm:px-3', r.rank === 1 ? 'border-gold-400/50 bg-gold-400/10' : r.player === me ? 'border-violet-300/60 bg-violet-500/15' : 'border-white/10 bg-white/[.04]')}>
+              <RankShield rank={r.rank} size={40} />
               <div className="min-w-0 flex-1">
-                <div className="num truncate text-[20px] leading-tight">{r.player === me ? 'You' : r.handle}</div>
+                <div className="num truncate text-[18px] leading-tight sm:text-[20px]">{r.player === me ? 'You' : r.handle}</div>
                 <div className="text-xs text-silver-400">{split[i]}% of the pot</div>
               </div>
-              <div className={cn('num text-[20px]', r.scoreBps >= 0 ? 'text-success' : 'text-danger')}>{fmtPct(r.scoreBps)}</div>
-              <div className={cn('num w-24 text-right text-[22px]', r.payout > 0 ? 'text-gold-400' : 'text-silver-400/60')}>{r.payout > 0 ? `${fmtUsd(r.payout)}` : '—'}</div>
+              <div className={cn('num text-[17px] sm:text-[20px]', r.scoreBps >= 0 ? 'text-success' : 'text-danger')}>{fmtPct(r.scoreBps)}</div>
+              <div className={cn('num w-16 text-right text-[18px] sm:w-24 sm:text-[22px]', r.payout > 0 ? 'text-gold-400' : 'text-silver-400/60')}>{r.payout > 0 ? `${fmtUsd(r.payout)}` : '—'}</div>
             </motion.li>
           ))}
         </ol>

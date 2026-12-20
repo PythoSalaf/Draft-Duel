@@ -27,13 +27,13 @@ export default function Home() {
           <CurrencyCard kind="gold" value={g.usdc} delay={0.1} />
           <CurrencyCard kind="gems" value={g.points} delay={0.2} />
         </div>
-        <div className="lg:col-span-7"><LeagueCard points={g.points} delay={0.25} /></div>
+        <div className="lg:col-span-7"><LeagueCard points={g.points} leagues={g.leagues} delay={0.25} /></div>
         <div className="lg:col-span-5"><EventCard onJoin={() => go(g.joinListing('blood-moon'))} /></div>
-        <div className="lg:col-span-7"><OpenTables onJoin={(id) => go(g.joinListing(id))} /></div>
+        <div className="lg:col-span-7"><OpenTables onJoin={(id) => go(g.joinListing(id))} onJoinLive={(row) => go(g.joinBackendTable(row))} /></div>
         <div className="lg:col-span-5"><HistoryList rows={g.history} /></div>
       </div>
       <CreateTableModal open={modal !== null} bots={modal === 'bots'} onClose={() => setModal(null)}
-        onSubmit={(o) => { const id = g.createTable({ ...o, bots: modal === 'bots' }); setModal(null); go(id) }} />
+        onSubmit={async (o) => { const id = await g.createTable({ ...o, bots: modal === 'bots' }); setModal(null); go(id) }} />
     </>
   )
 }

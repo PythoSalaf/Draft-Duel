@@ -27,7 +27,7 @@ export function ProgressDashboard() {
     <div className="space-y-5">
       <div className="grid gap-5 lg:grid-cols-[1fr_auto]">
         <GlassPanel hero flourish="silver" wave="violet" className="px-6 py-8 sm:px-9">
-          <div className="flex items-end justify-between">
+          <div className="flex flex-wrap items-end justify-between gap-2">
             <div><div className="label-caps text-[12px]">Overall · integration-weighted</div><div className="num text-silver-grad text-[52px] leading-none">{Math.round(overall * 100)}%</div></div>
             <div className="text-right text-[13px] text-silver-400">FE {Math.round(trackPct(tasks, 'frontend') * 100)}% · BE {Math.round(trackPct(tasks, 'backend') * 100)}%<br />Integration {Math.round(integrationPct(cs) * 100)}%</div>
           </div>
@@ -48,7 +48,7 @@ export function ProgressDashboard() {
         <div className="mb-3 flex items-center justify-between"><div className="num text-[28px] leading-none">Integration</div><div className="text-[13px] text-silver-400">One row per contract</div></div>
         <ul className="grid gap-2 md:grid-cols-2">
           {cs.map((c) => (
-            <li key={c.id} className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[.04] px-3 py-2.5">
+            <li key={c.id} className="flex flex-wrap items-center gap-2 rounded-2xl border border-white/10 bg-white/[.04] px-3 py-2.5 sm:gap-3">
               <div className="min-w-0 flex-1">
                 <div className="truncate font-mono text-[13px] text-silver-100">{c.id}</div>
                 <div className="mt-1 flex gap-1.5 text-[11px]">
@@ -78,7 +78,7 @@ export function ProgressDashboard() {
         <label className={cn('ml-auto flex items-center gap-2 text-[14px] text-silver-400')}>
           <input type="checkbox" checked={dev.submitted} onChange={(e) => dev.setSubmitted(e.target.checked)} className="accent-violet-500" /> Submitted
         </label>
-        <span className="text-[12px] text-silver-400">{dev.sessions.length} past sessions · state stored locally until BE-14 lands (export to progress/tasks.json)</span>
+        <span className="text-[12px] text-silver-400">{dev.sessions.length} past sessions · task changes and sessions sync to the backend (export to progress/tasks.json)</span>
       </GlassPanel>
       {dev.lastSummary && <SessionSummary s={dev.lastSummary} onClose={dev.clearSummary} />}
     </div>

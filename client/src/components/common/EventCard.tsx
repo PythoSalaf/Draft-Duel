@@ -6,7 +6,7 @@ import { StatusBadge } from '../ui/StatusBadge'
 
 export function EventCard({ onJoin }: { onJoin: () => void }) {
   return (
-    <GlassPanel tone="danger" interactive className="h-full overflow-hidden" onClick={onJoin}>
+    <GlassPanel tone="danger" interactive className="h-full overflow-hidden" onClick={onJoin} role="button" tabIndex={0} aria-label="Join the Blood Moon Night event" onKeyDown={(e: React.KeyboardEvent) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onJoin() } }}>
       <div className="relative flex h-full min-h-[240px] flex-col justify-between overflow-hidden rounded-card p-5">
         <div aria-hidden className="absolute -right-6 -top-6 h-40 w-40 rounded-full bg-[radial-gradient(circle_at_35%_35%,#ff5c7a,#b3122e_55%,#4a0818)] shadow-[0_0_80px_20px_rgba(179,18,46,.55)]" />
         <svg aria-hidden viewBox="0 0 300 60" preserveAspectRatio="none" className="absolute inset-x-0 bottom-0 h-16 w-full text-[#0b0618]">

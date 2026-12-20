@@ -1,0 +1,11 @@
+C:\Users\manue\Desktop\Draft Duel\Draft-Duel\target\debug\deps\hybrid_array-8d9b5b188f270d3e.d: C:\Users\manue\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\hybrid-array-0.4.16\src\lib.rs C:\Users\manue\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\hybrid-array-0.4.16\src\sizes.rs C:\Users\manue\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\hybrid-array-0.4.16\src\flatten.rs C:\Users\manue\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\hybrid-array-0.4.16\src\from_fn.rs C:\Users\manue\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\hybrid-array-0.4.16\src\iter.rs C:\Users\manue\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\hybrid-array-0.4.16\src\traits.rs C:\Users\manue\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\hybrid-array-0.4.16\src\../README.md
+
+C:\Users\manue\Desktop\Draft Duel\Draft-Duel\target\debug\deps\libhybrid_array-8d9b5b188f270d3e.rmeta: C:\Users\manue\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\hybrid-array-0.4.16\src\lib.rs C:\Users\manue\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\hybrid-array-0.4.16\src\sizes.rs C:\Users\manue\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\hybrid-array-0.4.16\src\flatten.rs C:\Users\manue\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\hybrid-array-0.4.16\src\from_fn.rs C:\Users\manue\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\hybrid-array-0.4.16\src\iter.rs C:\Users\manue\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\hybrid-array-0.4.16\src\traits.rs C:\Users\manue\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\hybrid-array-0.4.16\src\../README.md
+
+C:\Users\manue\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\hybrid-array-0.4.16\src\lib.rs:
+C:\Users\manue\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\hybrid-array-0.4.16\src\sizes.rs:
+C:\Users\manue\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\hybrid-array-0.4.16\src\flatten.rs:
+C:\Users\manue\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\hybrid-array-0.4.16\src\from_fn.rs:
+C:\Users\manue\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\hybrid-array-0.4.16\src\iter.rs:
+C:\Users\manue\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\hybrid-array-0.4.16\src\traits.rs:
+C:\Users\manue\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\hybrid-array-0.4.16\src\../README.md:

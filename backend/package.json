@@ -4,8 +4,11 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "predev": "npm run migrate",
     "dev": "nodemon --exec tsx src/index.ts",
     "build": "tsc -p tsconfig.json",
+    "postbuild": "node scripts/copy-data.mjs",
+    "prestart": "npm run migrate",
     "start": "node dist/index.js",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "migrate": "tsx src/db/migrate.ts"

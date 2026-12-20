@@ -179,10 +179,31 @@ router.post("/tables/:id/deal", optionalAuth, async (req: AuthedRequest, res) =>
 });
 
 router.post("/tables/:id/draft", optionalAuth, async (req: AuthedRequest, res) => {
-  const table = new PublicKey(req.params.id);
-  const player = new PublicKey(req.user!.wallet);
-  const picks = Array.isArray(req.body?.picks) ? req.body.picks.map(Number) : [];
-  await runChain(res, () => programClient.submitDraft(table, player, picks));
+  try {
+    const table = new PublicKey(req.params.id);
+    const player = new PublicKey(req.user!.wallet);
+    const picks = Array.isArray(req.body?.picks) ? req.body.picks.map(Number) : [];
+    const sig = await programClient.submitDraft(table, player, picks);
+    // Persist picks + lock the seat (best-effort).
+    try {
+      const { pool } = await import("../db/pool.js");
+      if (pool) {
+        await pool.query(
+          "UPDATE seats_index SET revealed_picks=$1, locked=true WHERE table_pda=$2 AND player=$3",
+          [picks, req.params.id, player.toBase58()]
+        );
+      }
+    } catch (e) {
+      console.error("draft persist failed", e);
+    }
+    res.json({ signature: sig });
+  } catch (err: any) {
+    const msg = String(err?.message ?? err);
+    if (msg.includes("program not loaded") || msg.includes("Anchor program not loaded")) {
+      return res.status(503).json({ error: "program_not_ready", message: msg });
+    }
+    res.status(500).json({ error: "chain_call_failed", message: msg });
+  }
 });
 
 router.post("/tables/:id/lock", optionalAuth, async (req: AuthedRequest, res) => {
@@ -232,10 +253,12 @@ router.post("/tables/:id/settle", optionalAuth, async (req: AuthedRequest, res) 
     } catch (e) {
       console.error("settle persist failed", e);
     }
-    // Progression (best-effort, async).
-    import("../services/progression.js")
+    // Scoring updates ranks/scores from the snapshots, then progression awards points.
+    import("../services/scoring.js")
+      .then((m) => m.computeScores(req.params.id, prices))
+      .then(() => import("../services/progression.js"))
       .then((m) => m.recordTableResult(req.params.id))
-      .catch((e) => console.error("progression failed", e));
+      .catch((e) => console.error("settle post-processing failed", e));
     res.json({ signature: sig });
   } catch (err: any) {
     const msg = String(err?.message ?? err);

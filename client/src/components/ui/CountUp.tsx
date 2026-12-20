@@ -7,10 +7,12 @@ export function CountUp({ value, format = (n) => Math.round(n).toLocaleString('e
 }) {
   const [shown, setShown] = useState(0)
   const prev = useRef(0)
+  const reduce = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
   useEffect(() => {
+    if (reduce) { setShown(value); prev.current = value; return }
     const c = animate(prev.current, value, { duration, ease: [0.22, 1, 0.36, 1], onUpdate: setShown })
     prev.current = value
     return () => c.stop()
-  }, [value, duration])
+  }, [value, duration, reduce])
   return <>{format(shown)}</>
 }

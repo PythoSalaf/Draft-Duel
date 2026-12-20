@@ -20,7 +20,7 @@
     { "id": "FE-11", "track": "frontend", "title": "Profile: LeagueCard, CurrencyCards", "weight": 3, "status": "todo", "depends_on": ["FE-02"], "contract": "profile", "ref": ["img4", "img5", "img6", "img7"], "owner": "fe", "done_at": null },
     { "id": "FE-12", "track": "frontend", "title": "Daily quests and achievements strip", "weight": 2, "status": "todo", "depends_on": ["FE-11"], "contract": "quests", "ref": ["img2"], "owner": "fe", "done_at": null },
     { "id": "FE-13", "track": "frontend", "title": "DevProgress dashboard and SessionSummary", "weight": 3, "status": "todo", "depends_on": [], "contract": "dev progress", "ref": [], "owner": "fe", "done_at": null },
-    { "id": "FE-14", "track": "frontend", "title": "Mobile pass, a11y, reduced motion", "weight": 2, "status": "todo", "depends_on": [], "contract": null, "ref": [], "owner": "fe", "done_at": null },
+    { "id": "FE-14", "track": "frontend", "title": "Mobile pass, a11y, reduced motion", "weight": 2, "status": "done", "depends_on": [], "contract": null, "ref": [], "owner": "fe", "done_at": "2026-12-20" },
     { "id": "FE-15", "track": "frontend", "title": "Deploy to Vercel, demo recording", "weight": 2, "status": "todo", "depends_on": [], "contract": null, "ref": [], "owner": "fe", "done_at": null },
 
     { "id": "BE-01", "track": "backend", "title": "Express skeleton, config, Postgres pool, migrations, zod, OpenAPI", "weight": 2, "status": "done", "depends_on": [], "contract": null, "ref": [], "owner": "be", "done_at": "2026-12-20" },
@@ -39,16 +39,16 @@
     { "id": "BE-14", "track": "backend", "title": "Dev progress service + /dev/*", "weight": 3, "status": "done", "done_at": "2026-12-20", "depends_on": ["BE-01"], "contract": "dev progress", "ref": [], "owner": "be" },
     { "id": "BE-15", "track": "backend", "title": "Deploy server + Postgres, env, health check", "weight": 2, "status": "todo", "depends_on": ["BE-01"], "contract": null, "ref": [], "owner": "be", "done_at": null },
 
-    { "id": "INT-auth", "track": "integration", "title": "auth: GET /auth/nonce, POST /auth/verify", "weight": 1, "status": "waiting", "depends_on": ["FE-02", "BE-02"], "contract": "auth", "ref": [], "owner": "both", "done_at": null },
-    { "id": "INT-tokens", "track": "integration", "title": "tokens: GET /tokens", "weight": 1, "status": "waiting", "depends_on": ["FE-02", "BE-06"], "contract": "tokens", "ref": [], "owner": "both", "done_at": null },
-    { "id": "INT-prices", "track": "integration", "title": "prices stream: GET /prices, /prices/stream", "weight": 1, "status": "waiting", "depends_on": ["FE-07", "BE-06"], "contract": "prices stream", "ref": [], "owner": "both", "done_at": null },
-    { "id": "INT-tables", "track": "integration", "title": "tables list: GET /tables, GET /tables/:id", "weight": 1, "status": "waiting", "depends_on": ["FE-04", "BE-09"], "contract": "tables list", "ref": [], "owner": "both", "done_at": null },
-    { "id": "INT-tablestream", "track": "integration", "title": "table stream: GET /tables/:id/stream", "weight": 1, "status": "waiting", "depends_on": ["FE-04", "BE-09"], "contract": "table stream", "ref": [], "owner": "both", "done_at": null },
-    { "id": "INT-bot", "track": "integration", "title": "bot table: POST /tables/bot", "weight": 1, "status": "waiting", "depends_on": ["FE-10", "BE-10"], "contract": "bot table", "ref": [], "owner": "both", "done_at": null },
-    { "id": "INT-leaderboard", "track": "integration", "title": "leaderboard: GET /tables/:id/leaderboard (SSE)", "weight": 1, "status": "waiting", "depends_on": ["FE-07", "BE-11"], "contract": "leaderboard", "ref": [], "owner": "both", "done_at": null },
-    { "id": "INT-result", "track": "integration", "title": "result: GET /tables/:id/result", "weight": 1, "status": "waiting", "depends_on": ["FE-09", "BE-12"], "contract": "result", "ref": [], "owner": "both", "done_at": null },
-    { "id": "INT-profile", "track": "integration", "title": "profile: GET /me, GET /me/history", "weight": 1, "status": "waiting", "depends_on": ["FE-11", "BE-13"], "contract": "profile", "ref": [], "owner": "both", "done_at": null },
-    { "id": "INT-quests", "track": "integration", "title": "quests: GET /me/quests, /me/achievements, /leagues", "weight": 1, "status": "waiting", "depends_on": ["FE-12", "BE-13"], "contract": "quests", "ref": [], "owner": "both", "done_at": null },
-    { "id": "INT-dev", "track": "integration", "title": "dev progress: /dev/*", "weight": 1, "status": "waiting", "depends_on": ["FE-13", "BE-14"], "contract": "dev progress", "ref": [], "owner": "both", "done_at": null }
+    { "id": "INT-auth", "track": "integration", "title": "auth: GET /auth/nonce, POST /auth/verify", "weight": 1, "status": "done", "depends_on": ["FE-02", "BE-02"], "contract": "auth", "ref": [], "owner": "both", "done_at": "2026-12-20" },
+    { "id": "INT-tokens", "track": "integration", "title": "tokens: GET /tokens", "weight": 1, "status": "done", "depends_on": ["FE-02", "BE-06"], "contract": "tokens", "ref": [], "owner": "both", "done_at": "2026-12-20" },
+    { "id": "INT-prices", "track": "integration", "title": "prices stream: GET /prices, /prices/stream", "weight": 1, "status": "done", "depends_on": ["FE-07", "BE-06"], "contract": "prices stream", "ref": [], "owner": "both", "done_at": "2026-12-20" },
+    { "id": "INT-tables", "track": "integration", "title": "tables list: GET /tables, GET /tables/:id", "weight": 1, "status": "done", "depends_on": ["FE-04", "BE-09"], "contract": "tables list", "ref": [], "owner": "both", "done_at": "2026-12-20" },
+    { "id": "INT-tablestream", "track": "integration", "title": "table stream: GET /tables/:id/stream", "weight": 1, "status": "done", "depends_on": ["FE-04", "BE-09"], "contract": "table stream", "ref": [], "owner": "both", "done_at": "2026-12-20" },
+    { "id": "INT-bot", "track": "integration", "title": "bot table: POST /tables/bot", "weight": 1, "status": "done", "depends_on": ["FE-10", "BE-10"], "contract": "bot table", "ref": [], "owner": "both", "done_at": "2026-12-20" },
+    { "id": "INT-leaderboard", "track": "integration", "title": "leaderboard: GET /tables/:id/leaderboard (SSE)", "weight": 1, "status": "done", "depends_on": ["FE-07", "BE-11"], "contract": "leaderboard", "ref": [], "owner": "both", "done_at": "2026-12-20" },
+    { "id": "INT-result", "track": "integration", "title": "result: GET /tables/:id/result", "weight": 1, "status": "done", "depends_on": ["FE-09", "BE-12"], "contract": "result", "ref": [], "owner": "both", "done_at": "2026-12-20" },
+    { "id": "INT-profile", "track": "integration", "title": "profile: GET /me, GET /me/history", "weight": 1, "status": "done", "depends_on": ["FE-11", "BE-13"], "contract": "profile", "ref": [], "owner": "both", "done_at": "2026-12-20" },
+    { "id": "INT-quests", "track": "integration", "title": "quests: GET /me/quests, /me/achievements, /leagues", "weight": 1, "status": "done", "depends_on": ["FE-12", "BE-13"], "contract": "quests", "ref": [], "owner": "both", "done_at": "2026-12-20" },
+    { "id": "INT-dev", "track": "integration", "title": "dev progress: /dev/*", "weight": 1, "status": "done", "depends_on": ["FE-13", "BE-14"], "contract": "dev progress", "ref": [], "owner": "both", "done_at": "2026-12-20" }
   ]
 }

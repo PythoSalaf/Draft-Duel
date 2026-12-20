@@ -167,3 +167,17 @@ export async function createSession(role: string, snapshot?: unknown): Promise<D
     return null;
   }
 }
+
+export async function endSession(id: number, summary?: unknown): Promise<DevSession | null> {
+  if (!pool) return null;
+  try {
+    const r = await pool.query<DevSession>(
+      "UPDATE dev_sessions SET ended_at = now(), snapshot = COALESCE($2, snapshot) WHERE id = $1 RETURNING id, role, started_at, ended_at, snapshot",
+      [id, summary ?? null]
+    );
+    return r.rows[0] ?? null;
+  } catch (err) {
+    console.error("endSession failed", err);
+    return null;
+  }
+}

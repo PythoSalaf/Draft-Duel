@@ -7,6 +7,7 @@ import {
   computeProgress,
   listSessions,
   createSession,
+  endSession,
 } from "../services/devProgress.js";
 import { pool } from "../db/pool.js";
 import { getTokens, getPrices } from "../services/priceFetcher.js";
@@ -19,6 +20,14 @@ router.get("/progress", async (_req, res) => {
     res.json(computeProgress(tasks));
   } catch (err) {
     res.status(500).json({ error: "failed_to_read_progress" });
+  }
+});
+
+router.get("/tasks", async (_req, res) => {
+  try {
+    res.json(await listDevTasks());
+  } catch (err) {
+    res.status(500).json({ error: "failed_to_read_tasks" });
   }
 });
 
@@ -51,6 +60,14 @@ router.post("/sessions", async (req, res) => {
   const session = await createSession(role, req.body?.snapshot);
   if (!session) return res.status(503).json({ error: "db_unavailable" });
   res.status(201).json(session);
+});
+
+router.post("/sessions/:id/end", async (req, res) => {
+  const id = Number(req.params.id);
+  if (!Number.isInteger(id) || id <= 0) return res.status(400).json({ error: "invalid_session_id" });
+  const session = await endSession(id, req.body?.summary ?? null);
+  if (!session) return res.status(404).json({ error: "session_not_found_or_db_unavailable" });
+  res.json(session);
 });
 
 router.get("/smoke", async (_req, res) => {

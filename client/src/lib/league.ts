@@ -16,3 +16,33 @@ export function leagueOf(points: number) {
   const fills = [0, 1, 2, 3].map((i) => (maxed ? 1 : i < sub ? 1 : i === sub ? within : 0))
   return { name, nextName, toNext, labels, fills, group }
 }
+
+export interface LeagueTier { id: string; name: string; minPoints: number }
+
+/** Same shape as leagueOf, computed from the backend ladder (GET /leagues). */
+export function leagueFromTiers(tiers: LeagueTier[], points: number) {
+  const list = [...tiers].sort((a, b) => a.minPoints - b.minPoints)
+  if (!list.length) return leagueOf(points)
+  let idx = 0
+  for (let i = 0; i < list.length; i++) if (points >= list[i].minPoints) idx = i
+  const cur = list[idx]
+  const next = list[idx + 1]
+  const maxed = !next
+  const toNext = maxed ? 0 : Math.max(0, next.minPoints - points)
+  const within = maxed ? 1 : (points - cur.minPoints) / Math.max(1, next.minPoints - cur.minPoints)
+  const groupStart = Math.floor(idx / 3) * 3
+  const sub = maxed ? Math.min(2, idx - groupStart) : idx - groupStart
+  const nextGroupName = maxed
+    ? 'Max'
+    : (list[Math.min(list.length - 1, groupStart + 3)].name.split(' ')[0] ?? 'Max')
+  const labels = maxed ? ['III', 'II', 'I', 'Max'] : [...SUB, nextGroupName]
+  const fills = [0, 1, 2, 3].map((i) => (maxed ? 1 : i < sub ? 1 : i === sub ? Math.min(1, Math.max(0, within)) : 0))
+  return {
+    name: cur.name,
+    nextName: maxed ? 'Max rank' : next.name,
+    toNext,
+    labels,
+    fills,
+    group: Math.floor(idx / 3),
+  }
+}

@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import {
-  useConnect, useConnectedWallet, useDisconnect, useWallets, WalletReadyGate,
+  useConnect, useConnectedWallet, useDisconnect, useSignMessage, useWallets, WalletReadyGate,
 } from '@solana/kit-plugin-wallet/react'
 import { useGame } from '../../store/gameStore'
+import { api } from '../../lib/api'
+import { encodeBase58 } from '../../lib/base58'
 import { shortAddr, fmtUsd } from '../../lib/format'
 import { solanaClient } from '../../lib/solana'
 import { Button } from '../ui/Button'
@@ -19,13 +21,18 @@ function WalletButtonInner() {
   const connected = useConnectedWallet(solanaClient)
   const { dispatch: connect, isRunning, error } = useConnect(solanaClient)
   const { dispatch: disconnect } = useDisconnect(solanaClient)
+  const { dispatchAsync: signMessage } = useSignMessage(solanaClient)
   const storeWallet = useGame((s) => s.wallet)
   const usdc = useGame((s) => s.usdc)
+  const authToken = useGame((s) => s.authToken)
+  const setAuthToken = useGame((s) => s.setAuthToken)
+  const hydrateFromApi = useGame((s) => s.hydrateFromApi)
   const setWallet = useGame((s) => s.setWallet)
   const clearSession = useGame((s) => s.disconnect)
   const toast = useGame((s) => s.toast)
   const [open, setOpen] = useState(false)
   const menuRef = useRef<HTMLDivElement>(null)
+  const signingFor = useRef<string | null>(null)
 
   const address = connected?.account.address ?? null
   const walletName = connected?.wallet.name ?? 'Wallet'
@@ -41,13 +48,41 @@ function WalletButtonInner() {
     if (error) toast({ tone: 'danger', title: 'Wallet connection failed', body: errText(error) })
   }, [error, toast])
 
+  // Wallet sign-in: ask for a nonce, sign the message, verify and keep the JWT.
+  // Sign-in is required by the auth contract (GET /auth/nonce, POST /auth/verify).
+  useEffect(() => {
+    if (!address || authToken) return
+    if (signingFor.current === address) return
+    signingFor.current = address
+    let cancelled = false
+    ;(async () => {
+      try {
+        const { nonce, message } = await api.authNonce(address)
+        const sigBytes = await signMessage(new TextEncoder().encode(message))
+        const res = await api.authVerify(address, nonce, encodeBase58(sigBytes))
+        if (cancelled) return
+        setAuthToken(res.token)
+        hydrateFromApi()
+        toast({ tone: 'success', title: 'Signed in', body: `${walletName} · session saved`, chip: 'Signed' })
+      } catch (e) {
+        console.warn('wallet sign-in failed', e)
+        if (cancelled) return
+        signingFor.current = null
+        toast({ tone: 'danger', title: 'Sign-in cancelled', body: 'Connect and sign again to save your session.' })
+      }
+    })()
+    return () => { cancelled = true }
+  }, [address, authToken, signMessage, setAuthToken, hydrateFromApi, toast, walletName])
+
   useEffect(() => {
     if (!open) return
     const onDown = (e: PointerEvent) => {
       if (menuRef.current && !menuRef.current.contains(e.target as Node)) setOpen(false)
     }
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false) }
     window.addEventListener('pointerdown', onDown)
-    return () => window.removeEventListener('pointerdown', onDown)
+    window.addEventListener('keydown', onKey)
+    return () => { window.removeEventListener('pointerdown', onDown); window.removeEventListener('keydown', onKey) }
   }, [open])
 
   const pick = (w: (typeof wallets)[number]) => {

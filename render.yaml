@@ -1,15 +1,46 @@
+databases:
+  - name: draft-duel-db
+    databaseName: draft_duel
+    user: draft_duel
+    plan: free
+
 services:
   - type: web
     name: draft-duel-backend
     env: node
+    plan: free
     rootDir: backend
     buildCommand: npm install && npm run build && npm run migrate
     startCommand: npm start
     healthCheckPath: /health
     envVars:
       - key: NODE_VERSION
-        value: 20
+        value: "20"
       - key: NODE_ENV
         value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: draft-duel-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CORS_ORIGIN
+        sync: false
+      - key: SOLANA_RPC_URL
+        value: https://api.devnet.solana.com
+      - key: ER_RPC_URL
+        sync: false
+      - key: PROGRAM_ID
+        sync: false
+      - key: USDC_MINT
+        sync: false
+      - key: KEEPER_KEYPAIR
+        sync: false
+      - key: BOT_KEYPAIRS
+        sync: false
+      - key: COINGECKO_API_KEY
+        sync: false
       - key: DEV_PROGRESS
         value: "false"
+      - key: DEV_WALLET_ALLOWLIST
+        sync: false

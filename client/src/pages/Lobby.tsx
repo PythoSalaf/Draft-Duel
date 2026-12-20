@@ -12,9 +12,11 @@ import { Watermark } from '../components/ui/Watermark'
 import { LinkGlyph, SwordsGlyph } from '../components/ui/icons/Glyphs'
 import { PAYOUT } from '../mocks/engine'
 import { fmtUsd } from '../lib/format'
+import { useTableLive } from '../hooks/useTableLive'
 
 export default function Lobby() {
   const { id } = useParams()
+  useTableLive(id)
   const nav = useNavigate()
   const t = useGame((s) => s.table)
   const me = useGame((s) => s.wallet)
@@ -53,7 +55,7 @@ export default function Lobby() {
               <Button size="lg" className="flex-1" disabled={!canStart} glow={canStart && t.seats.length === t.maxPlayers} onClick={start}><SwordsGlyph width={22} height={22} />{canStart ? 'Start table' : 'Need 2 players'}</Button>
               <BotFillButton />
             </div>
-            <button onClick={() => { leave(); nav('/') }} className="w-full text-center text-[13px] text-silver-400 underline-offset-4 hover:text-danger hover:underline">Cancel table and refund {fmtUsd(t.entryFee, 0)} USDC</button>
+            <button onClick={() => { leave(); nav('/') }} className="w-full py-2 text-center text-[13px] text-silver-400 underline-offset-4 hover:text-danger hover:underline">Cancel table and refund {fmtUsd(t.entryFee, 0)} USDC</button>
           </GlassPanel>
         </div>
       </div>

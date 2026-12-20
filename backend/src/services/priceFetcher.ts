@@ -15,17 +15,28 @@ export interface PriceEntry {
   fetched_at: string;
 }
 
+// Must match the frontend TOKENS list (id 0..19 -> token_id 1..20) and migration 005.
 const DEFAULT_TOKENS: Token[] = [
-  { token_id: 1, coingecko_id: "bitcoin", symbol: "BTC", name: "Bitcoin", icon_url: null, active: true },
-  { token_id: 2, coingecko_id: "ethereum", symbol: "ETH", name: "Ethereum", icon_url: null, active: true },
-  { token_id: 3, coingecko_id: "solana", symbol: "SOL", name: "Solana", icon_url: null, active: true },
-  { token_id: 4, coingecko_id: "binancecoin", symbol: "BNB", name: "BNB", icon_url: null, active: true },
-  { token_id: 5, coingecko_id: "ripple", symbol: "XRP", name: "XRP", icon_url: null, active: true },
-  { token_id: 6, coingecko_id: "cardano", symbol: "ADA", name: "Cardano", icon_url: null, active: true },
-  { token_id: 7, coingecko_id: "dogecoin", symbol: "DOGE", name: "Dogecoin", icon_url: null, active: true },
-  { token_id: 8, coingecko_id: "avalanche-2", symbol: "AVAX", name: "Avalanche", icon_url: null, active: true },
-  { token_id: 9, coingecko_id: "polkadot", symbol: "DOT", name: "Polkadot", icon_url: null, active: true },
-  { token_id: 10, coingecko_id: "matic-network", symbol: "MATIC", name: "Polygon", icon_url: null, active: true },
+  { token_id: 1, coingecko_id: "bonk", symbol: "BONK", name: "Bonk", icon_url: null, active: true },
+  { token_id: 2, coingecko_id: "dogwifcoin", symbol: "WIF", name: "dogwifhat", icon_url: null, active: true },
+  { token_id: 3, coingecko_id: "popcat", symbol: "POPCAT", name: "Popcat", icon_url: null, active: true },
+  { token_id: 4, coingecko_id: "cat-in-a-dogs-world", symbol: "MEW", name: "cat in a dogs world", icon_url: null, active: true },
+  { token_id: 5, coingecko_id: "myro", symbol: "MYRO", name: "Myro", icon_url: null, active: true },
+  { token_id: 6, coingecko_id: "book-of-meme", symbol: "BOME", name: "Book of Meme", icon_url: null, active: true },
+  { token_id: 7, coingecko_id: "slerf", symbol: "SLERF", name: "Slerf", icon_url: null, active: true },
+  { token_id: 8, coingecko_id: "peanut-the-squirrel", symbol: "PNUT", name: "Peanut", icon_url: null, active: true },
+  { token_id: 9, coingecko_id: "goatseus-maximus", symbol: "GOAT", name: "Goatseus", icon_url: null, active: true },
+  { token_id: 10, coingecko_id: "moo-deng", symbol: "MOODENG", name: "Moo Deng", icon_url: null, active: true },
+  { token_id: 11, coingecko_id: "fwog", symbol: "FWOG", name: "Fwog", icon_url: null, active: true },
+  { token_id: 12, coingecko_id: "gigachad", symbol: "GIGA", name: "Gigachad", icon_url: null, active: true },
+  { token_id: 13, coingecko_id: "michi", symbol: "MICHI", name: "Michi", icon_url: null, active: true },
+  { token_id: 14, coingecko_id: "zerebro", symbol: "ZEREBRO", name: "Zerebro", icon_url: null, active: true },
+  { token_id: 15, coingecko_id: "samoyedcoin", symbol: "SAMO", name: "Samoyedcoin", icon_url: null, active: true },
+  { token_id: 16, coingecko_id: "wen-4", symbol: "WEN", name: "Wen", icon_url: null, active: true },
+  { token_id: 17, coingecko_id: "tensor", symbol: "TNSR", name: "Tensor", icon_url: null, active: true },
+  { token_id: 18, coingecko_id: "kamino", symbol: "KMNO", name: "Kamino", icon_url: null, active: true },
+  { token_id: 19, coingecko_id: "drift-protocol", symbol: "DRIFT", name: "Drift", icon_url: null, active: true },
+  { token_id: 20, coingecko_id: "orca", symbol: "ORCA", name: "Orca", icon_url: null, active: true },
 ];
 
 let tokens: Token[] = [...DEFAULT_TOKENS];

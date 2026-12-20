@@ -6,13 +6,14 @@ import { TokenCard } from './TokenCard'
 export function HandGrid({ hand, pool, prices, picks, dealing, locked, onToggle }: {
   hand: number[]; pool: number[]; prices: number[]; picks: number[]; dealing: boolean; locked: boolean; onToggle: (pos: number) => void
 }) {
-  const [up, setUp] = useState(dealing ? 0 : hand.length)
+  const reduce = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+  const [up, setUp] = useState(dealing && !reduce ? 0 : hand.length)
   useEffect(() => {
-    if (!dealing) { setUp(hand.length); return }
+    if (!dealing || reduce) { setUp(hand.length); return }
     setUp(0)
     const timers = hand.map((_, i) => setTimeout(() => setUp((u) => Math.max(u, i + 1)), 900 + i * 620))
     return () => timers.forEach(clearTimeout)
-  }, [dealing, hand])
+  }, [dealing, hand, reduce])
   return (
     <div className="grid grid-cols-3 gap-3 sm:grid-cols-5 sm:gap-4" role="group" aria-label="Your hand of five tokens">
       {hand.map((pos, i) => {

@@ -3,6 +3,7 @@ import { pool } from "../db/pool.js";
 import { programClient } from "./programClient.js";
 import { keeperKeypair } from "./solana.js";
 import { recordTableResult } from "./progression.js";
+import { computeScores } from "./scoring.js";
 
 const DUMMY_KEEPER = new PublicKey("11111111111111111111111111111111");
 
@@ -74,6 +75,7 @@ async function runCrank(): Promise<void> {
         [row.table_pda, JSON.stringify(prices), sig]
       );
       await pool.query("UPDATE tables_index SET status = 'Settled', updated_at = now() WHERE table_pda = $1", [row.table_pda]);
+      await computeScores(row.table_pda, prices);
       await recordTableResult(row.table_pda);
       console.log(`[CRANK] settled ${row.table_pda} sig=${sig}`);
     } catch (err) {

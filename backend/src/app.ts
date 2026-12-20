@@ -11,7 +11,14 @@ import { startWorkers } from "./services/workers.js";
 
 const app = express();
 
-app.use(cors());
+app.use(
+  cors({
+    origin:
+      config.corsOrigin === "*"
+        ? true
+        : config.corsOrigin.split(",").map((s) => s.trim()).filter(Boolean),
+  }),
+);
 app.use(express.json());
 
 // Request logger (console)
@@ -24,16 +31,17 @@ app.use((req, res, next) => {
   next();
 });
 
-// Health
+// Health (used by the deploy platform health check). Returns 503 if the DB is down.
 app.get("/health", async (_req, res) => {
   const db = await pingDb();
-  res.json({
-    ok: true,
+  res.status(db ? 200 : 503).json({
+    ok: db,
     service: "draft-duel-backend",
     env: config.nodeEnv,
     db,
     solanaRpc: config.solanaRpcUrl,
     programId: config.programId || null,
+    time: new Date().toISOString(),
   });
 });
 

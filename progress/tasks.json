@@ -23,12 +23,12 @@
       "track": "frontend",
       "title": "Wallet connect, API client, mocks from openapi.yaml",
       "weight": 2,
-      "status": "doing",
+      "status": "done",
       "depends_on": [],
       "contract": "GET /auth/nonce · POST /auth/verify",
       "ref": [],
       "owner": "fe",
-      "done_at": null
+      "done_at": "2026-12-20"
     },
     {
       "id": "FE-03",
@@ -214,7 +214,7 @@
       "track": "frontend",
       "title": "Mobile pass, a11y, reduced motion",
       "weight": 2,
-      "status": "doing",
+      "status": "done",
       "depends_on": [
         "FE-09",
         "FE-11"
@@ -222,7 +222,7 @@
       "contract": null,
       "ref": [],
       "owner": "fe",
-      "done_at": null
+      "done_at": "2026-12-20"
     },
     {
       "id": "FE-15",
@@ -460,7 +460,7 @@
       "track": "backend",
       "title": "Deploy server + Postgres, env, health check",
       "weight": 2,
-      "status": "todo",
+      "status": "doing",
       "depends_on": [
         "BE-14"
       ],

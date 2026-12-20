@@ -49,7 +49,7 @@ export function TrackPanel({ track, tasks }: { track: Track; tasks: Task[] }) {
                   {t.ref.length > 0 && <div className="mt-1 text-[11px] uppercase tracking-wider text-violet-300/80">{t.ref.join(' · ')}</div>}
                   {t.status === 'blocked' && (
                     <input aria-label={`Blocked reason for ${t.id}`} defaultValue={t.blocked_reason} placeholder="Why is it blocked?" onBlur={(e) => setStatus(t.id, 'blocked', e.target.value)}
-                      className="mt-2 w-full rounded-lg border border-danger/40 bg-black/30 px-2.5 py-1.5 text-[13px] text-silver-100 placeholder:text-silver-400/60 focus:outline-none" />
+                      className="mt-2 w-full rounded-lg border border-danger/40 bg-black/30 px-2.5 py-1.5 text-[13px] text-silver-100 placeholder:text-silver-400/60" />
                   )}
                 </div>
                 <select aria-label={`Status of ${t.id}`} value={t.status} onChange={(e) => setStatus(t.id, e.target.value as TStatus)}
