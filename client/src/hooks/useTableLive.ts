@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { API_BASE } from '../lib/api'
+import { API_BASE, api } from '../lib/api'
 import { useGame } from '../store/gameStore'
 
 /** True for table ids that can exist on the backend (bot tables or base58 PDAs). */
@@ -17,6 +17,12 @@ export function useTableLive(tableId: string | undefined) {
 
   useEffect(() => {
     if (!tableId || !isBackendTableId(tableId)) return
+    // Initial snapshot from GET /tables/:id (SSE sends updates after that).
+    api.table(tableId)
+      .then((res) => {
+        if (res?.table) setServerTable({ table: res.table, seats: res.seats ?? [] })
+      })
+      .catch(() => { /* table not indexed yet or backend offline */ })
     let tableEs: EventSource | null = null
     let lbEs: EventSource | null = null
     try {

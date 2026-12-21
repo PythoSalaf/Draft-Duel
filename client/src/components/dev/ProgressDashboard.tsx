@@ -21,6 +21,8 @@ export function ProgressDashboard() {
   const tier = tierOf(tasks, cs, dev.submitted)
   const [now, setNow] = useState(Date.now())
   useEffect(() => { const id = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(id) }, [])
+  // Pull tasks, progress, sessions and smoke status from the backend (GET /dev/*).
+  useEffect(() => { void useDev.getState().hydrate() }, [])
   const left = Math.max(0, DEADLINE - now)
   const text = `${Math.floor(left / 36e5)}:${String(Math.floor((left % 36e5) / 6e4)).padStart(2, '0')}:${String(Math.floor((left % 6e4) / 1e3)).padStart(2, '0')}`
   return (
@@ -78,7 +80,24 @@ export function ProgressDashboard() {
         <label className={cn('ml-auto flex items-center gap-2 text-[14px] text-silver-400')}>
           <input type="checkbox" checked={dev.submitted} onChange={(e) => dev.setSubmitted(e.target.checked)} className="accent-violet-500" /> Submitted
         </label>
-        <span className="text-[12px] text-silver-400">{dev.sessions.length} past sessions · task changes and sessions sync to the backend (export to progress/tasks.json)</span>
+        <span className="text-[12px] text-silver-400">{Math.max(dev.sessions.length, dev.serverSessions?.length ?? 0)} past sessions · task changes and sessions sync to the backend (export to progress/tasks.json)</span>
+      </GlassPanel>
+
+      <GlassPanel className="p-4">
+        <div className="flex flex-wrap items-center gap-2">
+          <Chip tone={dev.smoke ? (dev.smoke.ok ? 'success' : 'danger') : 'silver'}>
+            {dev.syncing ? 'Syncing backend…' : dev.smoke ? (dev.smoke.ok ? 'Backend healthy' : 'Backend unhealthy') : 'Backend offline'}
+          </Chip>
+          {dev.smoke && Object.entries(dev.smoke.checks).map(([k, v]) => (
+            <Chip key={k} tone={v ? 'success' : 'danger'} className="!px-2 !py-0 !text-[11px]">{k} {v ? 'ok' : 'down'}</Chip>
+          ))}
+          {dev.serverProgress && (
+            <span className="text-[12px] text-silver-400">
+              Server progress · FE {dev.serverProgress.frontend.percent}% · BE {dev.serverProgress.backend.percent}% · INT {dev.serverProgress.integration.percent}%
+            </span>
+          )}
+          <Button variant="ghost" className="!h-9 !px-3 !text-[13px]" onClick={() => void useDev.getState().hydrate()}>Refresh</Button>
+        </div>
       </GlassPanel>
       {dev.lastSummary && <SessionSummary s={dev.lastSummary} onClose={dev.clearSummary} />}
     </div>

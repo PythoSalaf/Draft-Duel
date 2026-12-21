@@ -39,6 +39,11 @@ export function useLiveMarket() {
       })
       .catch(() => { /* backend offline: keep the local simulation */ })
 
+    // Initial prices from GET /prices when the SSE stream is not available yet.
+    api.prices()
+      .then((rows) => apply(rows))
+      .catch(() => { /* backend offline: keep the local simulation */ })
+
     try {
       es = new EventSource(`${API_BASE}/prices/stream`)
       es.addEventListener('prices', (ev) => {

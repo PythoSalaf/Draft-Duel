@@ -43,12 +43,21 @@ export const api = {
   createTable: (entryFee: number, maxPlayers: number) =>
     apiFetch('/tables', { method: 'POST', body: JSON.stringify({ entryFee, maxPlayers }) }),
   joinTable: (id: string) => apiFetch(`/tables/${id}/join`, { method: 'POST' }),
+  startTable: (id: string) => apiFetch(`/tables/${id}/start`, { method: 'POST' }),
+  dealTable: (id: string) => apiFetch(`/tables/${id}/deal`, { method: 'POST' }),
+  draftPicks: (id: string, picks: number[]) =>
+    apiFetch(`/tables/${id}/draft`, { method: 'POST', body: JSON.stringify({ picks }) }),
+  lockTable: (id: string, startPrices: number[]) =>
+    apiFetch(`/tables/${id}/lock`, { method: 'POST', body: JSON.stringify({ startPrices }) }),
+  settleTable: (id: string, endPrices: number[]) =>
+    apiFetch(`/tables/${id}/settle`, { method: 'POST', body: JSON.stringify({ endPrices }) }),
   claim: (id: string) => apiFetch(`/tables/${id}/claim`, { method: 'POST' }),
   createBotTable: (entryFee: number, maxPlayers: number) =>
     apiFetch('/tables/bot', { method: 'POST', body: JSON.stringify({ entryFee, maxPlayers }) }),
   tables: () => apiFetch('/tables'),
   table: (id: string) => apiFetch(`/tables/${id}`),
-  leaderboard: (id: string) => apiFetch(`/tables/${id}/leaderboard`),
+  // NOTE: /tables/:id/leaderboard and /tables/:id/stream are SSE streams (EventSource),
+  // not JSON fetches. They are handled in hooks/useTableLive.ts.
   result: (id: string) => apiFetch(`/tables/${id}/result`),
   tokens: () => apiFetch('/tokens'),
   prices: () => apiFetch('/prices'),
@@ -66,4 +75,5 @@ export const api = {
     apiFetch('/dev/sessions', { method: 'POST', body: JSON.stringify({ role, snapshot }) }),
   devEndSession: (id: number, summary?: unknown) =>
     apiFetch(`/dev/sessions/${id}/end`, { method: 'POST', body: JSON.stringify({ summary }) }),
+  devSmoke: () => apiFetch('/dev/smoke'),
 }

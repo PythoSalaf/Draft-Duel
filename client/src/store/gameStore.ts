@@ -1,5 +1,6 @@
 import { create } from 'zustand'
 import { api, setAuthToken as setApiAuthToken } from '../lib/api'
+import { isBackendTableId } from '../hooks/useTableLive'
 import { persist } from 'zustand/middleware'
 import {
   BOT_NAMES, OPEN_LISTINGS, PAYOUT, TOKENS, makeProof, makeWallet, perPickBps, scoreBps, secrets, shuffle, stepPrices,
@@ -294,6 +295,12 @@ export const useGame = create<Store>()(
               dealEnd: now + DEAL_MS, vrfProof: makeProof(), myHand: hands[get().wallet!], botFill: false,
             },
           })
+          // Request VRF deal on the backend for on-chain tables.
+          if (isBackendTableId(t.id)) {
+            api.startTable(t.id)
+              .then(() => api.dealTable(t.id))
+              .catch((e) => console.warn('backend start/deal failed', e))
+          }
         },
 
         togglePick: (pos) => {
@@ -311,6 +318,10 @@ export const useGame = create<Store>()(
           sec.picks[me] = t.myPicks
           sec.submit[me] = Date.now()
           set({ table: { ...t, seats: t.seats.map((s) => (s.player === me ? { ...s, locked: true } : s)) } })
+          // Submit encrypted picks to the backend for on-chain tables.
+          if (isBackendTableId(t.id)) {
+            api.draftPicks(t.id, t.myPicks).catch((e) => console.warn('backend draft failed', e))
+          }
           get().toast({ tone: 'success', title: 'Picks locked', body: 'Encrypted in the Private ER · 0 fee, 12 ms', chip: '0 fee · 12 ms' })
         },
 
@@ -376,6 +387,10 @@ export const useGame = create<Store>()(
               }
               lt.board = rankAll(lt, start)
               set({ table: lt })
+              // Keeper snapshot on the backend for on-chain tables.
+              if (isBackendTableId(lt.id)) {
+                api.lockTable(lt.id, start).catch((e) => console.warn('backend lock failed', e))
+              }
               get().toast({ tone: 'violet', title: 'Table locked', body: 'Keeper wrote the start snapshot · 0 fee, 12 ms', chip: '0 fee · 12 ms' })
             } else if (seats.some((x, i) => x.locked !== t!.seats[i].locked)) set({ table: { ...t, seats } })
             return
@@ -402,6 +417,10 @@ export const useGame = create<Store>()(
                 payout: +((nt.pot * (split[r.rank - 1] ?? 0)) / 100).toFixed(2),
               }))
               nt = { ...nt, status: 'Settled', endPrices: end, board, reveal }
+              // Crank settle on the backend for on-chain tables.
+              if (isBackendTableId(nt.id)) {
+                api.settleTable(nt.id, end).catch((e) => console.warn('backend settle failed', e))
+              }
               const mine = reveal.find((r) => r.player === s.wallet)!
               // progression worker
               const wins = mine.rank === 1

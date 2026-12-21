@@ -5,11 +5,18 @@ import { api } from '../lib/api'
 
 interface Session { id: string; role: 'fe' | 'be'; startedAt: number; snapshot: Snapshot; endedAt?: number; summary?: Summary; serverId?: number }
 interface Override { status: TStatus; blocked_reason?: string; done_at?: string | null }
+interface TrackProgress { done_weight: number; total_weight: number; percent: number }
+export interface ServerProgress { frontend: TrackProgress; backend: TrackProgress; integration: TrackProgress }
+export interface ServerSession { id: number; role: string; started_at: string; ended_at: string | null }
+export interface ServerSmoke { ok: boolean; checks: Record<string, boolean> }
 
 interface Dev {
   overrides: Record<string, Override>; verified: Record<string, boolean>; submitted: boolean
   active: Session | null; sessions: Session[]; lastSummary: Summary | null
+  serverTasks: Task[] | null; serverProgress: ServerProgress | null
+  serverSessions: ServerSession[] | null; smoke: ServerSmoke | null; syncing: boolean
   tasks: () => Task[]
+  hydrate: () => Promise<void>
   setStatus: (id: string, status: TStatus, reason?: string) => void
   setVerified: (cid: string, v: boolean) => void
   setSubmitted: (v: boolean) => void
@@ -23,7 +30,29 @@ export const useDev = create<Dev>()(
   persist(
     (set, get) => ({
       overrides: {}, verified: {}, submitted: false, active: null, sessions: [], lastSummary: null,
-      tasks: () => SEED.map((t) => ({ ...t, ...get().overrides[t.id] })),
+      serverTasks: null, serverProgress: null, serverSessions: null, smoke: null, syncing: false,
+      tasks: () => (get().serverTasks ?? SEED).map((t) => ({ ...t, ...get().overrides[t.id] })),
+      // Load the backend dev state: GET /dev/tasks, /dev/progress, /dev/sessions, /dev/smoke.
+      hydrate: async () => {
+        set({ syncing: true })
+        const [tasksRes, progressRes, sessionsRes, smokeRes] = await Promise.all([
+          api.devTasks().catch(() => null),
+          api.devProgress().catch(() => null),
+          api.devSessions().catch(() => null),
+          api.devSmoke().then((r) => ({ ok: true, checks: (r?.checks ?? {}) as Record<string, boolean> }))
+            .catch(() => ({ ok: false, checks: {} as Record<string, boolean> })),
+        ])
+        const serverTasks = Array.isArray(tasksRes)
+          ? (tasksRes as Task[]).map((t) => ({ ...t, ref: t.ref ?? [], depends_on: t.depends_on ?? [] }))
+          : null
+        set({
+          serverTasks: serverTasks && serverTasks.length ? serverTasks : null,
+          serverProgress: progressRes && progressRes.frontend ? progressRes as ServerProgress : null,
+          serverSessions: Array.isArray(sessionsRes) ? sessionsRes as ServerSession[] : null,
+          smoke: smokeRes,
+          syncing: false,
+        })
+      },
       setStatus: (id, status, reason) => {
         set((s) => ({ overrides: { ...s.overrides, [id]: { status, blocked_reason: status === 'blocked' ? reason ?? '' : undefined, done_at: status === 'done' ? new Date().toISOString() : null } } }))
         // Best-effort sync to the backend dev tasks (PATCH /dev/tasks/:id).
