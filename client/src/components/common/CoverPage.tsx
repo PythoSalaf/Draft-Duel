@@ -1,9 +1,7 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useEffect } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { useConnect, useWallets, WalletReadyGate } from '@solana/kit-plugin-wallet/react'
+import { useAppKit } from '@reown/appkit/react'
 import { useGame } from '../../store/gameStore'
-import { solanaClient } from '../../lib/solana'
-import { cn } from '../../lib/cn'
 import { Ambient } from '../ui/Ambient'
 import { GlassPanel } from '../ui/GlassPanel'
 import { Button } from '../ui/Button'
@@ -17,87 +15,14 @@ const POINTS = [
   { Icon: BoltGlyph, label: '0 fee settles' },
 ]
 
-/** Wallet list shown as an overlay on top of the cover panel. */
-function WalletPicker({ onClose }: { onClose: () => void }) {
-  const wallets = useWallets(solanaClient)
-  const { dispatch: connect, isRunning } = useConnect(solanaClient)
-  const dialogRef = useRef<HTMLDivElement>(null)
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose() }
-    window.addEventListener('keydown', onKey)
-    dialogRef.current?.focus()
-    return () => window.removeEventListener('keydown', onKey)
-  }, [onClose])
-  return (
-    <div
-      ref={dialogRef}
-      tabIndex={-1}
-      className="fixed inset-0 z-[220] flex items-center justify-center px-4 outline-none"
-      role="dialog"
-      aria-modal="true"
-      aria-label="Choose a wallet"
-    >
-      <button
-        type="button"
-        aria-label="Close wallet list"
-        onClick={onClose}
-        className="absolute inset-0 bg-black/60 backdrop-blur-sm"
-      />
-      <motion.div
-        initial={{ opacity: 0, y: 16, scale: 0.97 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-        className="relative w-full max-w-[420px] rounded-card border border-violet-300/40 bg-panel-bottom/95 p-4 shadow-panel backdrop-blur-xl"
-      >
-        <div className="mb-3 flex items-center justify-between">
-          <p className="font-display text-[15px] font-semibold uppercase tracking-[.16em] text-silver-100">
-            Choose a wallet
-          </p>
-          <button
-            type="button"
-            onClick={onClose}
-            className="rounded-lg px-3 py-2 text-[13px] text-silver-400 transition hover:text-white"
-          >
-            Close
-          </button>
-        </div>
-        {wallets.length === 0 ? (
-          <p className="px-2 py-3 text-[13px] leading-relaxed text-silver-400">
-            No Solana wallet found. Install Phantom, Solflare or Backpack, then reload.
-          </p>
-        ) : (
-          <div className="grid gap-2">
-            {wallets.map((w) => (
-              <button
-                key={w.name}
-                type="button"
-                disabled={isRunning}
-                onClick={() => { if (!isRunning) { connect(w); onClose() } }}
-                className={cn(
-                  'flex items-center gap-2.5 rounded-xl border border-white/10 bg-white/[.05] px-3 py-2.5 text-left text-[15px] text-silver-100 transition hover:border-violet-300/60 hover:bg-white/10',
-                  isRunning && 'cursor-not-allowed opacity-50',
-                )}
-              >
-                <img src={w.icon} alt="" className="h-5 w-5 rounded" />
-                <span className="font-display font-semibold uppercase tracking-[.1em]">{w.name}</span>
-              </button>
-            ))}
-          </div>
-        )}
-      </motion.div>
-    </div>
-  )
-}
-
 /**
  * Full-screen cover page. It sits above every route and unlocks only when a
- * wallet is connected. The wallet list opens as an overlay above this panel.
+ * wallet is connected. Reown AppKit opens the connect modal (wallets + socials).
  */
 export function CoverGate() {
   const wallet = useGame((s) => s.wallet)
+  const { open } = useAppKit()
   const locked = !wallet
-  const [showWallets, setShowWallets] = useState(false)
-  const closeWallets = useCallback(() => setShowWallets(false), [])
 
   useEffect(() => {
     if (!locked) return
@@ -162,7 +87,7 @@ export function CoverGate() {
                     transition={{ duration: 0.5, delay: 0.3 }}
                     className="mt-9 flex flex-col items-center gap-3"
                   >
-                    <Button onClick={() => setShowWallets(true)} size="lg" glow>
+                    <Button onClick={() => open()} size="lg" glow>
                       <WalletGlyph width={18} height={18} />Connect wallet
                     </Button>
                     <p className="text-[12px] uppercase tracking-[.16em] text-silver-400">
@@ -173,14 +98,6 @@ export function CoverGate() {
               </GlassPanel>
             </div>
           </div>
-
-          <AnimatePresence>
-            {showWallets && (
-              <WalletReadyGate client={solanaClient} fallback={<></>}>
-                <WalletPicker onClose={closeWallets} />
-              </WalletReadyGate>
-            )}
-          </AnimatePresence>
         </motion.div>
       )}
     </AnimatePresence>

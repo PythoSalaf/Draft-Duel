@@ -11,10 +11,8 @@
   "dependencies": {
     "@fontsource/barlow": "^5.3.1",
     "@fontsource/barlow-condensed": "^5.3.1",
-    "@solana/kit": "^8.7.0",
-    "@solana/kit-plugin-rpc": "^0.23.0",
-    "@solana/kit-plugin-wallet": "^0.24.0",
-    "@solana/react": "^8.7.0",
+    "@reown/appkit": "^2.0.0",
+    "@reown/appkit-adapter-solana": "^2.0.0",
     "clsx": "^2.1.1",
     "framer-motion": "^15.0.3",
     "react": "^19.3.1",
